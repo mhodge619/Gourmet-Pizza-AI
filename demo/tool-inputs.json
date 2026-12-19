@@ -1,0 +1,42 @@
+{
+  "add_pizza": {
+    "item": "build your own",
+    "size": "large",
+    "add_toppings": [
+      {
+        "name": "pepperoni",
+        "placement": "whole"
+      }
+    ]
+  },
+  "add_item": {
+    "item": "garlic bread",
+    "variant": "full"
+  },
+  "set_customer_info": {
+    "first_name": "Marcus",
+    "callback_phone": "9095550101",
+    "order_type": "pickup"
+  },
+  "get_order_summary": {},
+  "submit_order": {
+    "customer_confirmed": true
+  },
+  "search_menu": {
+    "query": "vegetarian"
+  },
+  "update_line": {
+    "line_id": "L1",
+    "size": "medium"
+  },
+  "remove_line": {
+    "line_id": "L1"
+  },
+  "clear_cart": {
+    "confirmed": false
+  },
+  "flag_for_staff": {
+    "category": "allergy",
+    "details": "Demo caller mentioned a tree nut allergy"
+  }
+}

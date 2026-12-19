@@ -1,0 +1,34 @@
+{
+  "name": "gourmet-pizza-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/next.mjs dev --webpack --hostname localhost",
+    "build": "node scripts/next.mjs build --webpack",
+    "pilot": "node scripts/pilot.mjs",
+    "start": "node scripts/railway.mjs",
+    "prepare:railway": "node scripts/stage-railway.mjs",
+    "test": "vitest run",
+    "lint": "eslint . && tsc --noEmit",
+    "validate:data": "node --experimental-strip-types scripts/validate.mts",
+    "setup:agent": "node scripts/setup-agent.mjs"
+  },
+  "dependencies": {
+    "@elevenlabs/react": "^1.26.3",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "tailwindcss": "^4",
+    "typescript": "^5.9",
+    "vitest": "^4"
+  }
+}

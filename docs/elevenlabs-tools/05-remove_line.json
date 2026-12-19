@@ -1,0 +1,30 @@
+{
+  "type": "client",
+  "name": "remove_line",
+  "description": "Remove an entire cart line after identifying the right item with the caller.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "line_id",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Existing cart line ID from the tool result, such as L1 or L2. Never guess.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

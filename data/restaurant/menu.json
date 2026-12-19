@@ -1,0 +1,1318 @@
+{
+  "meta": {
+    "restaurant_name": "The Gourmet Pizza Shoppe",
+    "location_label": "Redlands, CA",
+    "data_version": "0.2.0",
+    "currency": "USD",
+    "default_status": "stale_2019_menu",
+    "default_source": "menu_print_2019_01",
+    "notice": "Demo menu. Online prices and options need manager review. See docs/VERIFICATION_CHECKLIST.md.",
+    "sources": [
+      { "id": "staff_tax_20261214", "description": "Project owner confirmed the pickup demo sales tax rate", "date": "2026-12-14", "status": "verified" },
+      { "id": "staff_halves_20261214", "description": "Project owner confirmed specialty pairings, all sizes and per-pizza rounding", "date": "2026-12-14", "status": "verified" },
+      { "id": "menu_print_2019_01", "description": "Printed menu, Volume 6, January 2019 (PDF)", "date": "2019-01", "status": "stale_2019_menu" },
+      { "id": "online_menu_2026_12", "description": "Online ordering site, viewed by Claude 2026-12-12 (BYO, Just the Basics, Local Favorites, Chicken pages only)", "date": "2026-12-12", "status": "online_menu_unverified" },
+      { "id": "inference", "description": "Inferred by Claude from specialty pizza ingredient lists; not stated by any source", "date": "2026-12-12", "status": "inferred_unverified" },
+      { "id": "demo_assumption", "description": "Synthetic demo assumption made because no source states it", "date": "2026-12-12", "status": "synthetic_demo" },
+      { "id": "online_menu_2026_12_13", "description": "All 16 saved menu pages in data/sources/online-menu-2026-12-13. Includes sizes and visible choices. Prices behind Customize were not collected.", "date": "2026-12-13", "status": "online_menu_unverified" }
+    ]
+  },
+
+  "sizes": [
+    { "id": "7in",  "label": "7-inch",  "inches": 7,  "slices": 4,  "aliases": ["7", "seven", "seven inch", "personal"], "status": "stale_2019_menu" },
+    { "id": "10in", "label": "10-inch", "inches": 10, "slices": 6,  "aliases": ["10", "ten", "ten inch"], "status": "stale_2019_menu" },
+    { "id": "12in", "label": "12-inch medium", "inches": 12, "slices": 8,  "aliases": ["12", "twelve", "twelve inch", "medium"], "status": "stale_2019_menu" },
+    { "id": "14in", "label": "14-inch large", "inches": 14, "slices": 10, "aliases": ["14", "fourteen", "fourteen inch", "large"], "status": "stale_2019_menu" },
+    { "id": "16in", "label": "16-inch extra large", "inches": 16, "slices": 12, "aliases": ["16", "sixteen", "sixteen inch", "extra large", "x-large", "xl"], "status": "stale_2019_menu" }
+  ],
+  "_sizes_note": "'personal' for 7in is inferred from the Kids Menu wording 'Personal cheese pizza'. 'small' is deliberately NOT an alias: the agent must ask 7-inch or 10-inch.",
+
+  "ingredients": [
+    { "id": "pizza_sauce",       "name": "Pizza sauce",          "aliases": ["red sauce", "marinara", "tomato sauce"], "kind": "sauce" },
+    { "id": "alfredo",           "name": "Alfredo sauce",        "aliases": ["white sauce"], "kind": "sauce", "allergen_hints": ["milk"] },
+    { "id": "pesto",             "name": "Pesto sauce",          "aliases": [], "kind": "sauce", "allergen_hints": ["milk"] },
+    { "id": "ranch",             "name": "Ranch dressing",       "aliases": [], "kind": "sauce", "allergen_hints": ["milk", "egg"], "status": "inferred_unverified" },
+    { "id": "chili_bills_bbq",   "name": "Chili Bill's BBQ sauce","aliases": ["bbq sauce", "barbecue sauce", "bbq"], "kind": "sauce" },
+    { "id": "garlic_butter",     "name": "Garlic butter",        "aliases": [], "kind": "sauce", "allergen_hints": ["milk"] },
+    { "id": "olive_oil",         "name": "Olive oil",            "aliases": [], "kind": "sauce" },
+    { "id": "peanut_butter",     "name": "Peanut butter",        "aliases": [], "kind": "sauce", "allergen_hints": ["peanut"] },
+
+    { "id": "mozzarella",        "name": "Mozzarella cheese",    "aliases": ["mozz", "cheese"], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "vegan_mozzarella",  "name": "Vegan mozzarella (Daiya)", "aliases": ["vegan cheese", "dairy free cheese", "daiya"], "kind": "cheese" },
+    { "id": "goat_cheese",       "name": "Goat cheese",          "aliases": [], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "fresh_mozzarella",  "name": "Fresh mozzarella",     "aliases": [], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "parmesan",          "name": "Parmesan cheese",      "aliases": ["parm"], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "ricotta",           "name": "Ricotta cheese",       "aliases": [], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "feta",              "name": "Feta cheese",          "aliases": [], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "swiss",             "name": "Swiss cheese",         "aliases": [], "kind": "cheese", "allergen_hints": ["milk"] },
+    { "id": "cream_cheese",      "name": "Cream cheese",         "aliases": [], "kind": "sauce", "allergen_hints": ["milk"] },
+    { "id": "blue_cheese_crumbles","name": "Blue cheese crumbles","aliases": ["blue cheese", "bleu cheese"], "kind": "topping", "byo_available": false, "allergen_hints": ["milk"] },
+
+    { "id": "pepperoni",         "name": "Pepperoni",            "aliases": ["peperoni", "roni"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "shredded_pepperoni","name": "Shredded pepperoni",   "aliases": [], "kind": "topping", "byo_available": false },
+    { "id": "sausage",           "name": "Italian sausage",      "aliases": ["sausage", "italian sausage"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "canadian_bacon",    "name": "Canadian bacon",       "aliases": ["ham"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "bacon",             "name": "Bacon",                "aliases": [], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "salami",            "name": "Salami",               "aliases": [], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "chicken",           "name": "Chicken",              "aliases": ["grilled chicken"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "buffalo_chicken",   "name": "Chicken soaked in red hot cayenne sauce", "aliases": ["buffalo chicken"], "kind": "topping", "byo_available": false },
+    { "id": "mushrooms",         "name": "Mushrooms",            "aliases": ["mushroom", "shrooms"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "black_olives",      "name": "Black olives",         "aliases": ["olives", "black olive"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "bell_peppers",      "name": "Bell peppers",         "aliases": ["green peppers", "peppers", "bell pepper"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "red_onions",        "name": "Red onions",           "aliases": ["onions", "onion", "red onion"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "green_onions",      "name": "Green onions",         "aliases": ["scallions", "green onion"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "pineapple",         "name": "Pineapple",            "aliases": [], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "jalapenos",         "name": "Jalapeños",            "aliases": ["jalapeno", "jalapenos", "japs"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "tomatoes",          "name": "Tomatoes",             "aliases": ["tomato"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "roma_tomatoes",     "name": "Roma tomatoes",        "aliases": [], "kind": "topping", "byo_available": false },
+    { "id": "sun_dried_tomatoes","name": "Sun-dried tomatoes",   "aliases": ["sundried tomatoes"], "kind": "topping", "byo_available": false },
+    { "id": "fresh_spinach",     "name": "Fresh spinach",        "aliases": ["spinach"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "garlic",            "name": "Garlic",               "aliases": ["chopped garlic"], "kind": "topping", "topping_tier": "regular", "byo_available": true, "status": "inferred_unverified" },
+    { "id": "roasted_garlic",    "name": "Roasted garlic",       "aliases": [], "kind": "topping", "byo_available": false },
+    { "id": "fresh_basil",       "name": "Fresh basil",          "aliases": ["basil"], "kind": "topping", "byo_available": false },
+    { "id": "artichoke_hearts",  "name": "Artichoke hearts",     "aliases": ["artichoke", "artichokes"], "kind": "topping", "topping_tier": "premium", "byo_available": true },
+    { "id": "cashews",           "name": "Cashews",              "aliases": ["cashew"], "kind": "topping", "topping_tier": "premium", "byo_available": true, "allergen_hints": ["tree_nut"] },
+    { "id": "avocado",           "name": "Avocado",              "aliases": [], "kind": "topping", "topping_tier": "premium", "byo_available": true },
+    { "id": "pine_nuts",         "name": "Pine nuts",            "aliases": [], "kind": "topping", "topping_tier": "premium", "byo_available": true, "allergen_hints": ["tree_nut"] },
+    { "id": "shrimp",            "name": "Shrimp",               "aliases": [], "kind": "topping", "topping_tier": "premium", "byo_available": true, "allergen_hints": ["shellfish"] },
+    { "id": "real_crab",         "name": "Real crab",            "aliases": ["crab"], "kind": "topping", "topping_tier": "premium", "byo_available": true, "allergen_hints": ["shellfish"] },
+
+    { "id": "seasoning",         "name": "Seasoning",            "aliases": [], "kind": "finish" },
+    { "id": "garlic_salt",       "name": "Garlic salt",          "aliases": [], "kind": "finish" },
+    { "id": "cholula",           "name": "Cholula hot sauce",    "aliases": ["hot sauce"], "kind": "finish" },
+    { "id": "franks_hot_sauce",  "name": "Frank's hot sauce",    "aliases": [], "kind": "finish" },
+    { "id": "fried_chicken", "name": "Fried chicken", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "allergen_hints": ["wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "mashed_potatoes", "name": "Mashed potatoes", "kind": "topping", "aliases": ["mashed potato"], "topping_tier": null, "byo_available": false, "allergen_hints": ["milk"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "seasoned_salt", "name": "Seasoned salt", "kind": "finish", "aliases": [], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "country_gravy", "name": "Country gravy", "kind": "sauce", "aliases": ["gravy"], "allergen_hints": ["milk", "wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "turkey", "name": "Turkey", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "green_olives", "name": "Green olives", "kind": "topping", "aliases": ["green olive"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "new_potatoes", "name": "New potatoes", "kind": "topping", "aliases": ["potatoes", "potato"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "scrambled_eggs", "name": "Scrambled eggs", "kind": "topping", "aliases": ["eggs", "egg"], "topping_tier": null, "byo_available": false, "allergen_hints": ["egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "jack", "name": "Jack cheese", "kind": "cheese", "aliases": ["monterey jack", "jack"], "allergen_hints": ["milk"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "cheddar", "name": "Cheddar cheese", "kind": "cheese", "aliases": ["cheddar"], "allergen_hints": ["milk"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "thousand_island", "name": "Thousand Island dressing", "kind": "sauce", "aliases": ["thousand island"], "allergen_hints": ["egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "ground_beef", "name": "Ground beef", "kind": "topping", "aliases": ["beef", "hamburger"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "dill_pickle_chips", "name": "Dill pickle chips", "kind": "topping", "aliases": ["pickles", "pickle chips", "pickle"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "lettuce", "name": "Lettuce", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "angel_hair_pasta", "name": "Angel hair pasta", "kind": "topping", "aliases": ["angel hair"], "topping_tier": null, "byo_available": false, "allergen_hints": ["wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "meatballs", "name": "Meatballs", "kind": "topping", "aliases": ["meat balls", "meatball"], "topping_tier": null, "byo_available": false, "allergen_hints": ["wheat", "egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "potato_wedges_topping", "name": "Potato wedges", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "gouda", "name": "Gouda cheese", "kind": "cheese", "aliases": ["gouda"], "allergen_hints": ["milk"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "green_chilies", "name": "Green chilies", "kind": "topping", "aliases": ["green chiles", "green chili", "chilies"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "black_beans", "name": "Black beans", "kind": "topping", "aliases": ["black bean"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "enchilada_sauce", "name": "Enchilada sauce", "kind": "sauce", "aliases": [], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "white_rice", "name": "Rice", "kind": "topping", "aliases": ["white rice"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "corn_tortilla_chips", "name": "Corn tortilla chips", "kind": "topping", "aliases": ["tortilla chips"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "refried_beans", "name": "Refried beans", "kind": "topping", "aliases": ["refried bean"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "chorizo", "name": "Chorizo", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "mac_and_cheese", "name": "Mac and cheese", "kind": "topping", "aliases": ["mac n cheese", "macaroni and cheese"], "topping_tier": null, "byo_available": false, "allergen_hints": ["milk", "wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "zucchini", "name": "Zucchini", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "yellow_curry", "name": "Yellow curry sauce", "kind": "sauce", "aliases": ["curry", "yellow curry"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "coconut", "name": "Coconut", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "allergen_hints": ["coconut"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "teriyaki", "name": "Teriyaki sauce", "kind": "sauce", "aliases": ["teriyaki"], "allergen_hints": ["soy", "wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "cilantro", "name": "Cilantro", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "hoisin", "name": "Hoisin sauce", "kind": "sauce", "aliases": ["hoisin"], "allergen_hints": ["soy"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "orange_chicken", "name": "Orange chicken", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "allergen_hints": ["soy", "wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "broccoli", "name": "Broccoli", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "sesame_seeds", "name": "Sesame seeds", "kind": "finish", "aliases": ["sesame"], "allergen_hints": ["sesame"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "honey_mustard", "name": "Honey mustard dressing", "kind": "sauce", "aliases": ["honey mustard"], "allergen_hints": ["egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "raisins", "name": "Raisins", "kind": "topping", "aliases": ["raisin"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "ground_pepper", "name": "Ground pepper", "kind": "finish", "aliases": ["black pepper"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "habaneros", "name": "Habaneros", "kind": "topping", "aliases": ["habanero"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "chipotle_ranch", "name": "Chipotle ranch", "kind": "sauce", "aliases": [], "allergen_hints": ["milk", "egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "ghost_pepper_jack", "name": "Ghost pepper jack cheese", "kind": "cheese", "aliases": ["ghost pepper jack", "ghost pepper cheese"], "allergen_hints": ["milk"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "pastrami", "name": "Pastrami", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "banana_peppers", "name": "Banana peppers", "kind": "topping", "aliases": ["banana pepper"], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "provolone", "name": "Provolone cheese", "kind": "cheese", "aliases": ["provolone"], "allergen_hints": ["milk"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "breaded_chicken", "name": "Breaded chicken", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "allergen_hints": ["wheat", "egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "breaded_eggplant", "name": "Breaded eggplant", "kind": "topping", "aliases": ["eggplant"], "topping_tier": null, "byo_available": false, "allergen_hints": ["wheat", "egg"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "garlic_green_onion_noodles", "name": "Garlic and green onion noodles", "kind": "topping", "aliases": ["noodles"], "topping_tier": null, "byo_available": false, "allergen_hints": ["wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "soy_sauce", "name": "Soy sauce", "kind": "finish", "aliases": [], "allergen_hints": ["soy", "wheat"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+    { "id": "corn", "name": "Corn", "kind": "topping", "aliases": [], "topping_tier": null, "byo_available": false, "status": "online_menu_unverified", "source": "online_menu_2026_12_13" }
+  ],
+  "_ingredients_note": "Premium tier list (artichoke hearts, cashews, avocado, pine nuts, seafood) is stated on the 2019 menu. Regular-tier toppings are INFERRED from specialty pizza ingredient lists; the real BYO topping list was not available in any source. allergen_hints are for flagging only and are incomplete by design.",
+
+  "pizza_options": {
+    "dough": [
+      { "id": "regular",           "name": "Regular dough", "upcharge": 0, "default": true },
+      { "id": "whole_wheat_honey", "name": "Whole wheat & honey dough", "aliases": ["whole wheat", "wheat crust"], "upcharge": 0.50 },
+      { "id": "gluten_free",       "name": "Gluten-free dough", "aliases": ["gluten free", "gf", "gluten free crust"], "upcharge": null,
+        "allowed_sizes": ["7in", "10in", "12in", "14in"], "customer_notice": "gf_not_allergen_safe", "status": "online_menu_unverified", "source": "online_menu_2026_12" },
+      { "id": "cauliflower",       "name": "Cauliflower crust", "aliases": ["cauliflower", "cauli crust"], "upcharge": null,
+        "allowed_sizes": ["7in", "10in"], "status": "online_menu_unverified", "source": "online_menu_2026_12" }
+    ],
+    "style": [
+      { "id": "standard",   "name": "Regular pizza", "upcharge": 0, "default": true },
+      { "id": "take_n_bake", "name": "Take n' Bake", "aliases": ["take and bake"], "upcharge": null, "allowed_sizes": ["10in", "12in", "14in", "16in"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13" },
+      { "id": "crustless",  "name": "Crustless (casserole style)", "aliases": ["no crust", "low carb", "crustless"], "upcharge": null, "allowed_sizes": ["7in"] },
+      { "id": "pizza_salad","name": "Pizza salad (on lettuce or spinach)", "aliases": ["pizza salad"], "upcharge": null, "allowed_sizes": ["7in"] }
+    ],
+    "sauce": [
+      { "id": "pizza_sauce", "upcharge": 0, "default": true },
+      { "id": "alfredo", "upcharge": null }, { "id": "pesto", "upcharge": null }, { "id": "ranch", "upcharge": null },
+      { "id": "chili_bills_bbq", "upcharge": null }, { "id": "garlic_butter", "upcharge": null }, { "id": "olive_oil", "upcharge": null }
+    ],
+    "_sauce_note": "Sauce swap price on pizzas is not stated in any source (the $2 swap on the menu applies to pasta). null = staff confirms.",
+    "cheese": [
+      { "id": "mozzarella", "upcharge": 0, "default": true },
+      { "id": "vegan_mozzarella", "upcharge": "premium_topping_rate", "replaces_default": true, "customer_notice": "vegan_partial_only" },
+      { "id": "goat_cheese", "upcharge": "premium_topping_rate", "replaces_default": false }
+    ]
+  },
+
+  "pricing_rules": {
+    "topping_price": {
+      "regular": { "7in": 1.06, "10in": 1.59, "12in": 2.12, "14in": 2.65, "16in": 3.18, "status": "stale_2019_menu", "source": "menu_print_2019_01" },
+      "premium": { "7in": null, "10in": null, "12in": null, "14in": null, "16in": null, "status": "stale_2019_menu", "note": "Menu says premium items are charged as premium toppings but prints no price." }
+    },
+    "double_topping": { "charge_as_toppings": 2, "status": "synthetic_demo", "source": "demo_assumption" },
+    "half_and_half": { "allowed_sizes": ["12in", "14in", "16in"], "surcharge": 2.00, "status": "stale_2019_menu" },
+    "specialty_halves": { "pairing": "any_two", "sizes": "all", "price": "average_round_up_per_pizza", "status": "verified", "source": "staff_halves_20261214" },
+    "half_topping_charge": { "fraction": 1.0, "status": "synthetic_demo", "source": "demo_assumption", "note": "Assumes a half topping costs the same as a whole topping." },
+    "specialty_add_topping": { "rate": "topping_price_by_tier", "status": "synthetic_demo", "source": "demo_assumption" },
+    "specialty_remove_ingredient": { "discount": 0, "status": "synthetic_demo", "source": "demo_assumption" },
+    "tax": { "rate": 0.0875, "source": "staff_tax_20261214", "status": "verified" }
+  },
+
+  "categories": [
+    { "id": "byo",              "name": "Build Your Own Pizza", "kind": "pizza" },
+    { "id": "just_the_basics",  "name": "Just the Basics",      "kind": "pizza" },
+    { "id": "supremes",         "name": "The Supremes",         "kind": "pizza" },
+    { "id": "vegetarian",       "name": "Vegetarian Specialty Pizzas", "kind": "pizza" },
+    { "id": "chicken",          "name": "Chicken Pizzas",       "kind": "pizza" },
+    { "id": "seafood",          "name": "Seafood Pizzas",       "kind": "pizza" },
+    { "id": "on_a_pizza",       "name": "...On a Pizza?",       "kind": "pizza" },
+    { "id": "local_favorites",  "name": "Local Favorites",      "kind": "pizza" },
+    { "id": "hot_and_spicy",    "name": "Hot & Spicy",          "kind": "pizza" },
+    {"id": "appetizers", "name": "Appetizers", "kind": "appetizer", "aliases": ["appetizer", "starters"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"},
+    {"id": "drinks", "name": "Beverages", "kind": "drink", "aliases": ["beverage", "drink"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"},
+    {"id": "dessert_pizzas", "name": "Dessert Pizzas", "kind": "dessert_pizza", "aliases": ["dessert", "desserts", "dessert pizza"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"},
+    {"id": "kids_menu", "name": "Kids Menu", "kind": "kids", "aliases": ["kids", "kid menu", "kids meals", "children's menu"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"},
+    {"id": "pastas", "name": "Pastas", "kind": "pasta", "aliases": ["pasta"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"},
+    {"id": "salads", "name": "Salads", "kind": "salad", "aliases": ["salad"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"},
+    {"id": "sandwiches", "name": "Sandwiches & Grinders", "kind": "sandwich", "aliases": ["sandwich", "sandwiches", "grinder", "grinders", "subs"], "status": "online_menu_unverified", "source": "online_menu_2026_12_13"}
+  ],
+
+  "item_options": [
+    {
+      "id": "dip", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which dip would you like with the wings?", "required": false,
+      "options": [
+        {"id": "blue_cheese_crumbles", "name": "Blue cheese", "aliases": ["Blue cheese dressing"], "upcharge": 0.00},
+        {"id": "no_dip", "name": "No Dip", "aliases": ["none"], "upcharge": 0.00},
+        {"id": "ranch", "name": "Ranch", "aliases": ["Ranch dressing"], "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "flatbread_dip", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which dip would you like with the flatbread?", "required": false,
+      "options": [
+        {"id": "marinara", "name": "Marinara", "upcharge": null},
+        {"id": "no_dip", "name": "No Dip", "aliases": ["none"], "upcharge": 0.00},
+        {"id": "ranch", "name": "Ranch", "upcharge": null}
+      ]
+    },
+    {
+      "id": "wedges_dip", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which dip would you like with the wedges?", "required": false,
+      "options": [
+        {"id": "ketchup", "name": "Ketchup", "upcharge": null},
+        {"id": "no_dip", "name": "No Dip", "aliases": ["none"], "upcharge": 0.00},
+        {"id": "ranch", "name": "Ranch", "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "milk", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Plain or chocolate milk?", "required": true,
+      "options": [
+        {"id": "plain", "name": "Plain", "aliases": ["plain milk", "regular", "regular milk"], "upcharge": 0.00},
+        {"id": "chocolate", "name": "Chocolate", "aliases": ["chocolate milk"], "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "dressing", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which dressing would you like?", "required": true, "note": "The salad lists its included dressing or a choice of dressings. Check substitution prices with the shop.",
+      "options": [
+        {"id": "bbq", "name": "BBQ", "aliases": ["barbecue"], "upcharge": null},
+        {"id": "blue_cheese", "name": "Blue Cheese", "upcharge": null},
+        {"id": "caesar", "name": "Caesar", "aliases": ["caeser"], "upcharge": null},
+        {"id": "chipotle_ranch", "name": "Chipotle Ranch", "upcharge": null},
+        {"id": "fat_free_raspberry_walnut_vinaigarette", "name": "Fat Free Raspberry Walnut Vinaigarette", "aliases": ["raspberry walnut", "raspberry walnut vinaigrette", "fat free raspberry walnut vinaigrette"], "upcharge": null},
+        {"id": "fat_free_red_bell_pepper_italian", "name": "Fat Free Red Bell Pepper Italian", "aliases": ["red bell pepper italian"], "upcharge": null},
+        {"id": "honey_mustard", "name": "Honey Mustard", "upcharge": null},
+        {"id": "italian", "name": "Italian", "upcharge": null},
+        {"id": "oil_and_vinegar", "name": "Oil & Vinegar", "upcharge": null},
+        {"id": "ranch", "name": "Ranch", "upcharge": null},
+        {"id": "shoppemade_citrus_poppy", "name": "Shoppemade Citrus Poppy", "aliases": ["citrus poppy"], "upcharge": null},
+        {"id": "shoppemade_ginger_peanut", "name": "Shoppemade Ginger Peanut", "aliases": ["ginger peanut"], "upcharge": null},
+        {"id": "thousand_island", "name": "Thousand Island", "upcharge": null}
+      ]
+    },
+    {
+      "id": "sandwich_side", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Would you like the included potato chips or a different side?", "required": true,
+      "options": [
+        {"id": "cup_of_soup", "name": "Cup of Soup", "aliases": ["soup"], "upcharge": 1.49},
+        {"id": "green_bean_fries", "name": "Green Bean Fries", "upcharge": 2.49},
+        {"id": "half_caesar_salad", "name": "Half Caesar Salad", "upcharge": 2.49},
+        {"id": "half_dinner_salad", "name": "Half Dinner Salad", "upcharge": 1.49},
+        {"id": "half_gourmet_salad", "name": "Half Gourmet Salad", "upcharge": 3.99},
+        {"id": "half_shoppe_salad", "name": "Half Shoppe Salad", "upcharge": 2.49},
+        {"id": "potato_chips", "name": "Potato Chips", "aliases": ["chips"], "upcharge": 0.00},
+        {"id": "potato_wedges", "name": "Potato Wedges", "aliases": ["wedges"], "upcharge": 1.49},
+        {"id": "sweet_potato_fries", "name": "Sweet Potato Fries", "upcharge": 2.49}
+      ]
+    },
+    {
+      "id": "substitution", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Would you like to substitute eggplant?", "required": false,
+      "options": [
+        {"id": "substitute_with_eggplant", "name": "Substitute with Eggplant", "aliases": ["eggplant"], "upcharge": null}
+      ]
+    },
+    {
+      "id": "lasagna", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which lasagna would you like?", "required": true,
+      "options": [
+        {"id": "cheese", "name": "Cheese", "upcharge": 0.00},
+        {"id": "sausage", "name": "Sausage", "upcharge": 0.00},
+        {"id": "spinach_and_sun_dried_tomato", "name": "Spinach & Sun Dried Tomato", "aliases": ["spinach and sun dried tomatoes"], "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "ravioli", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Cheese or seasonal ravioli?", "required": true,
+      "options": [
+        {"id": "cheese", "name": "Cheese", "upcharge": 0.00},
+        {"id": "seasonal", "name": "Seasonal", "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "spaghetti", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Regular spaghetti, Italian sausage or meatballs?", "required": true,
+      "options": [
+        {"id": "regular", "name": "Regular", "upcharge": 0.00},
+        {"id": "italian_sausage", "name": "Italian Sausage", "aliases": ["With Italian Sausage"], "upcharge": 3.50},
+        {"id": "meatballs", "name": "Meatballs", "aliases": ["With Meatballs"], "upcharge": 3.50}
+      ]
+    },
+    {
+      "id": "preparation", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Breaded chicken, eggplant or grilled chicken?", "required": true,
+      "options": [
+        {"id": "breaded_chicken", "name": "Breaded Chicken", "upcharge": 0.00},
+        {"id": "eggplant", "name": "Eggplant", "aliases": ["breaded eggplant"], "upcharge": 0.00},
+        {"id": "grilled_chicken", "name": "Grilled Chicken", "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "pasta_sauce", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which sauce would you like on your pasta?", "required": true,
+      "options": [
+        {"id": "alfredo", "name": "Alfredo", "aliases": ["alfredo sauce"], "upcharge": 2.00},
+        {"id": "marinara", "name": "Marinara", "aliases": ["marinara sauce"], "upcharge": 0.00},
+        {"id": "no_pasta_sauce", "name": "No Pasta Sauce", "aliases": ["no sauce"], "upcharge": 0.00},
+        {"id": "pesto", "name": "Pesto", "aliases": ["pesto sauce"], "upcharge": 2.00}
+      ]
+    },
+    {
+      "id": "chicken_alfredo_sauce", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which sauce would you like on your pasta?", "required": true, "note": "Description includes Alfredo, but the sauce selector lists an extra $2.00. Confirm the standard sauce and the price to switch.",
+      "options": [
+        {"id": "alfredo", "name": "Alfredo", "aliases": ["alfredo sauce"], "upcharge": null},
+        {"id": "marinara", "name": "Marinara", "aliases": ["marinara sauce"], "upcharge": null},
+        {"id": "no_pasta_sauce", "name": "No Pasta Sauce", "aliases": ["no sauce"], "upcharge": 0.00},
+        {"id": "pesto", "name": "Pesto", "aliases": ["pesto sauce"], "upcharge": 2.00}
+      ]
+    },
+    {
+      "id": "pasta_extra", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Would you like an extra with the pasta?", "required": false,
+      "options": [
+        {"id": "add_cheese_bread", "name": "Add Cheese Bread", "aliases": ["cheese bread"], "upcharge": 1.00},
+        {"id": "half_dinner_salad", "name": "Half Dinner Salad", "upcharge": 3.50}
+      ]
+    },
+    {
+      "id": "mac_addition", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Would you like to add jalapeños?", "required": false, "note": "Suggested in the menu description without a price.",
+      "options": [
+        {"id": "jalapenos", "name": "Jalapenos", "aliases": ["jalapeno", "add jalapenos"], "upcharge": null}
+      ]
+    },
+    {
+      "id": "entree", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Which entrée would you like for the kid's meal?", "required": true,
+      "options": [
+        {"id": "chicken_strips", "name": "Chicken Strips", "upcharge": 0.00},
+        {"id": "grilled_cheese_sandwich", "name": "Grilled Cheese Sandwich", "aliases": ["grilled cheese"], "upcharge": 0.00},
+        {"id": "mac_and_cheese", "name": "Mac and Cheese", "aliases": ["mac n cheese"], "upcharge": 0.00},
+        {"id": "personal_cheese_pizza", "name": "Personal Cheese Pizza", "aliases": ["cheese pizza", "personal pizza"], "upcharge": 1.12, "counts_as_pizza": true},
+        {"id": "spaghetti", "name": "Spaghetti", "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "kids_side", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Apple slices or potato wedges?", "required": true,
+      "options": [
+        {"id": "apple_slices", "name": "Apple Slices", "aliases": ["apples"], "upcharge": 0.00},
+        {"id": "potato_wedges", "name": "Potato Wedges", "aliases": ["wedges"], "upcharge": 0.00}
+      ]
+    },
+    {
+      "id": "drink", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "prompt": "Water or regular milk?", "required": true,
+      "options": [
+        {"id": "water", "name": "Water", "upcharge": 0.00},
+        {"id": "regular_milk", "name": "Regular Milk", "aliases": ["milk", "plain milk"], "upcharge": 0.00}
+      ]
+    }
+  ],
+
+  "items": [
+    {
+      "id": "byo", "name": "Build Your Own Pizza", "aliases": ["build your own", "byo", "custom pizza", "cheese pizza", "plain cheese"],
+      "category": "byo", "type": "byo_pizza",
+      "description": "Includes pizza sauce, mozzarella cheese and seasoning. Pick any toppings.",
+      "prices": { "7in": 6.74, "10in": 11.07, "12in": 16.01, "14in": 20.22, "16in": 22.63 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "status": "online_menu_unverified", "source": "online_menu_2026_12"
+    },
+    {
+      "id": "peter_pepperoni", "name": "Peter Pepperoni", "aliases": [],
+      "category": "just_the_basics", "type": "specialty_pizza",
+      "description": "Pizza sauce, double pepperoni, mozzarella cheese, topped with shredded pepperoni and seasoning.",
+      "prices": { "7in": 9.39, "10in": 16.01, "12in": 22.27, "14in": 27.69, "16in": 31.90 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "pepperoni", "amount": "double" }, { "ingredient": "mozzarella" }, { "ingredient": "shredded_pepperoni" }, { "ingredient": "seasoning" } ],
+      "status": "online_menu_unverified", "source": "online_menu_2026_12"
+    },
+    {
+      "id": "say_cheese", "name": "Say Cheese", "aliases": [],
+      "category": "just_the_basics", "type": "specialty_pizza",
+      "description": "Ricotta cheese, roasted garlic, mozzarella, parmesan, garlic salt and seasoning.",
+      "prices": { "7in": 8.31, "10in": 14.20, "12in": 19.98, "14in": 25.28, "16in": 28.17 },
+      "components": [ { "ingredient": "ricotta" }, { "ingredient": "roasted_garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" }, { "ingredient": "garlic_salt" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "status": "online_menu_unverified", "source": "online_menu_2026_12"
+    },
+    {
+      "id": "momma_mias", "name": "Momma Mia's", "aliases": ["mama mias", "momma mia"],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza sauce, mushrooms, black olives, sausage, mozzarella cheese and seasoning.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.33, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "black_olives" }, { "ingredient": "sausage" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ]
+    },
+    {
+      "id": "aloha", "name": "Aloha", "aliases": [],
+      "category": "supremes", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza sauce, Canadian bacon, pepperoni, sausage, pineapple, bell peppers, red onions, mozzarella cheese and seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "canadian_bacon" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "pineapple" }, { "ingredient": "bell_peppers" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["shoppe_favorite"]
+    },
+    {
+      "id": "tony_bennoni", "name": "Tony Bennoni", "aliases": ["tony benoni", "tony baloney"],
+      "category": "supremes", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza sauce, mushrooms, black olives, bell peppers, pepperoni, sausage, salami, red onions, mozzarella cheese and seasoning.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "black_olives" }, { "ingredient": "bell_peppers" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "salami" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ]
+    },
+    {
+      "id": "the_monaco", "name": "The Monaco", "aliases": ["monaco", "caprese pizza"],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "A caprese salad based pizza: pizza sauce, fresh mozzarella, fresh basil, Roma tomatoes and seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "fresh_mozzarella" }, { "ingredient": "fresh_basil" }, { "ingredient": "roma_tomatoes" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"]
+    },
+    {
+      "id": "five_sisters", "name": "Five Sisters", "aliases": ["5 sisters"],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Choice of alfredo sauce, pesto, cream cheese, or pizza sauce. Covered with fresh spinach, sun-dried tomatoes, garlic, feta, parmesan and mozzarella cheese and seasoning.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.23, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "fresh_spinach" }, { "ingredient": "sun_dried_tomatoes" }, { "ingredient": "garlic" }, { "ingredient": "feta" }, { "ingredient": "parmesan" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "choice_groups": [ { "id": "sauce", "prompt": "Which sauce would you like: alfredo, pesto, cream cheese, or pizza sauce?", "options": ["alfredo", "pesto", "cream_cheese", "pizza_sauce"], "required": true } ],
+      "tags": ["vegetarian"]
+    },
+    {
+      "id": "buffalo_billys", "name": "Buffalo Billy's", "aliases": ["buffalo billy", "buffalo chicken pizza"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ranch dressing, chicken soaked in red hot cayenne sauce, mozzarella cheese, topped with Frank's hot sauce. Blue cheese crumbles on request.",
+      "prices": { "7in": 8.31, "10in": 14.20, "12in": 19.98, "14in": 25.28, "16in": 28.17 },
+      "components": [ { "ingredient": "ranch" }, { "ingredient": "buffalo_chicken" }, { "ingredient": "mozzarella" }, { "ingredient": "franks_hot_sauce" } ],
+      "optional_adds": [ { "ingredient": "blue_cheese_crumbles", "price": null, "note": "Menu says 'on request'; price not stated." } ],
+      "tags": ["spicy"]
+    },
+    {
+      "id": "crabby_bills", "name": "Crabby Bill's", "aliases": ["crabby bills", "crabby bill"],
+      "category": "seafood", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Garlic butter, mushrooms, green onions, real crab, shrimp, mozzarella, Swiss cheese, and avocado added after baking.",
+      "prices": { "7in": 12.64, "10in": 19.62, "12in": 28.89, "14in": 38.52, "16in": 43.33 },
+      "components": [ { "ingredient": "garlic_butter" }, { "ingredient": "mushrooms" }, { "ingredient": "green_onions" }, { "ingredient": "real_crab" }, { "ingredient": "shrimp" }, { "ingredient": "mozzarella" }, { "ingredient": "swiss" }, { "ingredient": "avocado", "note": "added after baking" } ],
+      "tags": ["shoppe_favorite"]
+    },
+    {
+      "id": "wild_mayan", "name": "Wild Mayan", "aliases": ["wild mayan peanut butter pizza"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Peanut butter, bacon, red onions, mozzarella cheese and Cholula hot sauce.",
+      "prices": { "7in": 9.27, "10in": 15.29, "12in": 21.67, "14in": 26.72, "16in": 30.69 },
+      "components": [ { "ingredient": "peanut_butter", "removable": false }, { "ingredient": "bacon" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "tags": ["shoppe_favorite"]
+    },
+    {
+      "id": "tuscan", "name": "Tuscan", "aliases": ["the tuscan"],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza sauce, mushrooms, pepperoni, sausage, cashews, mozzarella cheese and seasoning.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ]
+    },
+
+    {
+      "id": "mini_pearl", "name": "Mini Pearl", "aliases": [],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Mashed Potatoes, Fried Chicken, Mozzarella Cheese, Seasoned Salt & Topped with Country Gravy.",
+      "prices": { "7in": 9.27, "10in": 15.29, "12in": 21.67, "14in": 26.72, "16in": 30.69 },
+      "components": [ { "ingredient": "mashed_potatoes", "removable": false }, { "ingredient": "fried_chicken" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoned_salt" }, { "ingredient": "country_gravy" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "madonna", "name": "Madonna", "aliases": [],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta Cheese, Roasted Garlic, Turkey, Artichoke Hearts, Tomatoes, Green Olives, Red Onions, Mozzarella & Parmesan Cheese & Seasoning.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "ricotta" }, { "ingredient": "roasted_garlic" }, { "ingredient": "turkey" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "tomatoes" }, { "ingredient": "green_olives" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "grannys_house", "name": "Granny's House", "aliases": ["granny's", "grannys house"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Country Gravy, New Potatoes, Sausage, Bacon, Scrambled Eggs, Jack & Cheddar cheese.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "country_gravy" }, { "ingredient": "new_potatoes" }, { "ingredient": "sausage" }, { "ingredient": "bacon" }, { "ingredient": "scrambled_eggs" }, { "ingredient": "jack" }, { "ingredient": "cheddar" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "all_american_burger", "name": "All American Burger", "aliases": ["all american", "burger pizza"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Thousand Island Dressing, Double Ground Beef, Red Onions, Dill Pickle Chips, Tomatoes, Jack & Cheddar Cheese & Lettuce After Baking.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "thousand_island" }, { "ingredient": "ground_beef", "amount": "double" }, { "ingredient": "red_onions" }, { "ingredient": "dill_pickle_chips" }, { "ingredient": "tomatoes" }, { "ingredient": "jack" }, { "ingredient": "cheddar" }, { "ingredient": "lettuce" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "annie_oakley", "name": "Annie Oakley", "aliases": [],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ranch Dressing, Chicken, Bacon, Angel Hair Pasta, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.23, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "ranch" }, { "ingredient": "chicken" }, { "ingredient": "bacon" }, { "ingredient": "angel_hair_pasta" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "brando", "name": "Brando", "aliases": [],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Cream Cheese, Pesto Sauce, Pepperoni, Sausage, Cashews, Angel Hair Pasta, Green Onions & Mozzarella Cheese.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "pesto" }, { "ingredient": "cream_cheese" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "cashews" }, { "ingredient": "angel_hair_pasta" }, { "ingredient": "green_onions" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "kiss", "name": "Kiss", "aliases": [],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Mashed Potatoes, Chili Bill’s BBQ Sauce, Chicken, Mozzarella Cheese, & Drizzled With More BBQ Sauce.",
+      "prices": { "7in": 9.27, "10in": 15.29, "12in": 21.67, "14in": 26.72, "16in": 30.69 },
+      "components": [ { "ingredient": "mashed_potatoes", "removable": false }, { "ingredient": "chili_bills_bbq" }, { "ingredient": "chicken" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "wild_willys_west_coast_express", "name": "Wild Willy's West Coast Express", "aliases": ["west coast express", "wild willy", "wild willys"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Chili Bill’s BBQ Sauce, Meat Balls, Potato Wedges, Red Onions, Cashews, Jack, Gouda & Cheddar Cheese.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "chili_bills_bbq" }, { "ingredient": "meatballs" }, { "ingredient": "potato_wedges_topping" }, { "ingredient": "red_onions" }, { "ingredient": "cashews" }, { "ingredient": "jack" }, { "ingredient": "gouda" }, { "ingredient": "cheddar" } ],
+      "tags": ["extra_prep_time"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "the_cattlemans", "name": "The Cattleman's", "aliases": ["cattleman", "cattlemans"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Chili Bill’s BBQ Sauce, Sausage, Ground Beef, Bacon, Canadian Bacon, New Potatoes, Jack & Mozzarella Cheese & Cholula Hot Sauce.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "chili_bills_bbq" }, { "ingredient": "sausage" }, { "ingredient": "ground_beef" }, { "ingredient": "bacon" }, { "ingredient": "canadian_bacon" }, { "ingredient": "new_potatoes" }, { "ingredient": "jack" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "tequila_sunrise", "name": "Tequila Sunrise", "aliases": [],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Sausage, Bacon, Scrambled Eggs, Green Chilies, Black Beans, New Potatoes, Seasoned Salt, Jack & Cheddar Cheese.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "sausage" }, { "ingredient": "bacon" }, { "ingredient": "scrambled_eggs" }, { "ingredient": "green_chilies" }, { "ingredient": "black_beans" }, { "ingredient": "new_potatoes" }, { "ingredient": "seasoned_salt" }, { "ingredient": "jack" }, { "ingredient": "cheddar" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "oaxaca", "name": "Oaxaca", "aliases": ["oaxaca (wa-hock-a)", "oaxaca pizza", "wa hock a", "wahaka"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Refried Beans, Enchilada Sauce, Ground Beef, Black Beans, White Rice, Green Chilies, Tomatoes, Red Onion, Corn Tortilla Chips, Jack & Cheddar Cheese & Cholula Hot Sauce.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "refried_beans", "removable": false }, { "ingredient": "enchilada_sauce" }, { "ingredient": "ground_beef" }, { "ingredient": "black_beans" }, { "ingredient": "white_rice" }, { "ingredient": "green_chilies" }, { "ingredient": "tomatoes" }, { "ingredient": "red_onions" }, { "ingredient": "corn_tortilla_chips" }, { "ingredient": "jack" }, { "ingredient": "cheddar" }, { "ingredient": "cholula" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "chorizo_con_huevos", "name": "Chorizo Con Huevos", "aliases": ["chorizo and eggs"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Refried Beans, Scrambled Eggs, Chorizo, New Potatoes, Jack and Cheddar Cheese, Avocado, and Cholula Hot Sauce.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "refried_beans", "removable": false }, { "ingredient": "scrambled_eggs" }, { "ingredient": "chorizo" }, { "ingredient": "new_potatoes" }, { "ingredient": "jack" }, { "ingredient": "cheddar" }, { "ingredient": "avocado" }, { "ingredient": "cholula" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "farmors_favorite", "name": "Farmor's Favorite", "aliases": ["farmor's (faw-more) favorite", "farmors", "farmors favorite", "faw more favorite"],
+      "category": "on_a_pizza", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Alfredo, Mac n’ Cheese, Bacon, Jack & Cheddar Cheeses Try Adding Jalapenos!.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "alfredo" }, { "ingredient": "mac_and_cheese", "removable": false }, { "ingredient": "bacon" }, { "ingredient": "jack" }, { "ingredient": "cheddar" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "grecian", "name": "Grecian", "aliases": [],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Chicken, Mushrooms, Artichoke Hearts, Zucchini, Tomatoes, Red Onions, Garlic, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "chicken" }, { "ingredient": "mushrooms" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "zucchini" }, { "ingredient": "tomatoes" }, { "ingredient": "red_onions" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "balboa_island", "name": "Balboa Island", "aliases": ["balboa"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pesto Sauce, Chicken, New Potatoes, Tomatoes, Garlic, Mozzarella Cheese & Cholula Hot Sauce.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.23, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "pesto" }, { "ingredient": "chicken" }, { "ingredient": "new_potatoes" }, { "ingredient": "tomatoes" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "madame_curry", "name": "Madame Curry", "aliases": ["curry pizza"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Yellow Curry, Chicken, Rice, Coconut, Cashews, Pineapple, Red Onion, Mozzarella Cheese & Drizzled With More Curry.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "yellow_curry" }, { "ingredient": "chicken" }, { "ingredient": "white_rice" }, { "ingredient": "coconut" }, { "ingredient": "cashews" }, { "ingredient": "pineapple" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "chicken_kabob", "name": "Chicken Kabob", "aliases": ["chicken kebab", "kabob"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Teriyaki Sauce, Chicken, Bacon, Pineapple, Tomatoes, Bell Peppers, White Rice, Red Onions, & Mozzarella Cheese.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "teriyaki" }, { "ingredient": "chicken" }, { "ingredient": "bacon" }, { "ingredient": "pineapple" }, { "ingredient": "tomatoes" }, { "ingredient": "bell_peppers" }, { "ingredient": "white_rice" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "thats_a_gouda", "name": "That's A Gouda", "aliases": ["that's a gouda one", "thats a gouda"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Chili Bill’s BBQ Sauce, Chicken, Cilantro, Red Onions, Cashews, Mozzarella & Gouda Cheese.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "chili_bills_bbq" }, { "ingredient": "chicken" }, { "ingredient": "cilantro" }, { "ingredient": "red_onions" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "gouda" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "barton_ranch", "name": "Barton Ranch", "aliases": [],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pesto Sauce, Chicken, Pine Nuts, Red Onions, Mozzarella & Parmesan Cheese.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "pesto" }, { "ingredient": "chicken" }, { "ingredient": "pine_nuts" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "suzy_wong", "name": "Suzy Wong", "aliases": ["suzie wong"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Hoisin Sauce, Orange Chicken, Mushrooms, Broccoli, Tomatoes, Red Onions, Cashews, Mozzarella Cheese & Sesame Seeds.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "hoisin" }, { "ingredient": "orange_chicken" }, { "ingredient": "mushrooms" }, { "ingredient": "broccoli" }, { "ingredient": "tomatoes" }, { "ingredient": "red_onions" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "sesame_seeds" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "malibu_magic", "name": "Malibu Magic", "aliases": ["malibu"],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Honey Mustard Dressing, Canadian Bacon, Chicken, Bacon, Pineapple, White Rice, Red Onions, Swiss & Mozzarella Cheese, Drizzled With Honey Mustard Dressing.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "honey_mustard" }, { "ingredient": "canadian_bacon" }, { "ingredient": "chicken" }, { "ingredient": "bacon" }, { "ingredient": "pineapple" }, { "ingredient": "white_rice" }, { "ingredient": "red_onions" }, { "ingredient": "swiss" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "santa_barbara", "name": "Santa Barbara", "aliases": [],
+      "category": "chicken", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ranch, Chicken, Raisens, Artichoke Hearts, Mushrooms, Cashews, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "ranch" }, { "ingredient": "chicken" }, { "ingredient": "raisins" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "mushrooms" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "the_jamaican", "name": "The Jamaican", "aliases": ["jamaican", "the jamaican (veg)"],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Olive Oil, Ground Pepper, Tomatoes, Artichoke Hearts, Green Olives, Red Onions, Garlic, Swiss & Mozzarella Cheese & Cholula Hot Sauce.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "olive_oil" }, { "ingredient": "ground_pepper" }, { "ingredient": "tomatoes" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "green_olives" }, { "ingredient": "red_onions" }, { "ingredient": "garlic" }, { "ingredient": "swiss" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "tags": ["spicy", "vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "fiesta_de_cinco", "name": "Fiesta De Cinco", "aliases": ["fiesta"],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Cream Cheese, Garlic, Pineapple, Jalapeños, Mozzarella Cheese and Seasoning.",
+      "prices": { "7in": 9.27, "10in": 15.29, "12in": 21.67, "14in": 26.72, "16in": 30.69 },
+      "components": [ { "ingredient": "cream_cheese" }, { "ingredient": "garlic" }, { "ingredient": "pineapple" }, { "ingredient": "jalapenos" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "tex_mex", "name": "Tex-Mex", "aliases": ["tex mex"],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Chicken Breast, Tomatoes, Jalapeños, Garlic, Cilantro, Mozzarella, Cholula Hot Sauce.",
+      "prices": { "7in": 10.59, "10in": 17.09, "12in": 24.07, "14in": 30.69, "16in": 34.91 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "chicken" }, { "ingredient": "tomatoes" }, { "ingredient": "jalapenos" }, { "ingredient": "garlic" }, { "ingredient": "cilantro" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "outrigger", "name": "Outrigger", "aliases": [],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Chicken, Mushrooms, Jalapeños, Black Olives, New Potatoes, Red Onions, Mozzarella Cheese & Cholula Hot Sauce.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "chicken" }, { "ingredient": "mushrooms" }, { "ingredient": "jalapenos" }, { "ingredient": "black_olives" }, { "ingredient": "new_potatoes" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "ay_chihuahua", "name": "Ay Chihuahua", "aliases": ["ay chihuahua pizza", "chihuahua", "ay chihuaha"],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Chipotle Ranch, Grilled Chicken, Black Beans, Rice, Cilantro, Red Onion, Ghost Pepper Jack Cheese, Topped with more Chipotle Ranch.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "chipotle_ranch" }, { "ingredient": "chicken" }, { "ingredient": "black_beans" }, { "ingredient": "white_rice" }, { "ingredient": "cilantro" }, { "ingredient": "red_onions" }, { "ingredient": "ghost_pepper_jack" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "the_firecracker", "name": "The Firecracker", "aliases": ["firecracker"],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Garlic, Chicken Marinated In Red Hot Cayenne Sauce, Jalapeños, Habaneros, Mozzarella Cheese and Cholula Hot sauce..",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "garlic" }, { "ingredient": "buffalo_chicken" }, { "ingredient": "jalapenos" }, { "ingredient": "habaneros" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "north_hollywood", "name": "North Hollywood", "aliases": ["no ho"],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Mushrooms, Pepperoni, Sausage, Bacon, Cashews, Mozzarella Cheese & Cholula hot Sauce.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "bacon" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "frankenstein", "name": "Frankenstein", "aliases": [],
+      "category": "hot_and_spicy", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Chili Bill’s BBQ sauce, Chicken Marinated In Red Hot Cayenne Sauce, Red onions, Mozzarella Cheese, Chopped Garlic & Cholula Hot Sauce.",
+      "prices": { "7in": 9.27, "10in": 15.29, "12in": 21.67, "14in": 26.72, "16in": 30.69 },
+      "components": [ { "ingredient": "chili_bills_bbq" }, { "ingredient": "buffalo_chicken" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "garlic" }, { "ingredient": "cholula" } ],
+      "tags": ["spicy"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "california_surfer", "name": "California Surfer", "aliases": ["cali surfer", "surfer"],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Double Canadian Bacon, Double Pineapple, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.23, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "canadian_bacon", "amount": "double" }, { "ingredient": "pineapple", "amount": "double" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "continental", "name": "Continental", "aliases": [],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Canadian Bacon, Pepperoni, Bell Peppers, Red Onions & Mozzarella Cheese.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "canadian_bacon" }, { "ingredient": "pepperoni" }, { "ingredient": "bell_peppers" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "ralphys", "name": "Ralphy's", "aliases": ["ralphy", "ralphys"],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Canadian Bacon, Sausage, Mushrooms, Pineapple, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "canadian_bacon" }, { "ingredient": "sausage" }, { "ingredient": "mushrooms" }, { "ingredient": "pineapple" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "montana", "name": "Montana", "aliases": [],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Canadian Bacon, Pepperoni, Sausage, Black Olives, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "canadian_bacon" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "black_olives" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "little_italy", "name": "Little Italy", "aliases": [],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta Cheese, Pizza Sauce, Chopped Garlic, Mozzarella & Parmesan Cheese, Garlic Salt, & Seasoning.",
+      "prices": { "7in": 8.31, "10in": 14.20, "12in": 19.98, "14in": 25.28, "16in": 28.17 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "ricotta" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" }, { "ingredient": "garlic_salt" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "plantation", "name": "Plantation", "aliases": [],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Bell Pepper, Black Olives, Red Onions, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.23, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "bell_peppers" }, { "ingredient": "black_olives" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "parmesana_classico", "name": "Parmesana Classico", "aliases": ["chicken parm pizza", "eggplant parm pizza", "parmesana"],
+      "category": "just_the_basics", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Choice of Breaded Eggplant, Breaded Chicken or Grilled Chicken. Combined with Roasted Garlic, Marinara, Mozzarella & Parmesan Cheese on our Shoppemade Pizza Crust.",
+      "prices": { "7in": 9.27, "10in": 15.29, "12in": 21.67, "14in": 26.72, "16in": 30.69 },
+      "components": [ { "ingredient": "roasted_garlic" }, { "ingredient": "pizza_sauce" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" } ],
+      "choice_groups": [ {"id": "protein", "prompt": "Breaded chicken, breaded eggplant, or grilled chicken?", "options": ["breaded_chicken", "breaded_eggplant", "chicken"], "labels": {"chicken": "Grilled chicken"}, "required": true} ],
+      "tags": ["extra_prep_time"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "venezia", "name": "Venezia", "aliases": [],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Pepperoni, Pineapple, Bell Peppers, Cashews, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "pepperoni" }, { "ingredient": "pineapple" }, { "ingredient": "bell_peppers" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "gay_90s_special", "name": "Gay 90's Special", "aliases": ["gay 90's", "gay 90s", "gay nineties"],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Pepperoni, Sausage, Cashews, Red Onions, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "cashews" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "sacramento", "name": "Sacramento", "aliases": [],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta Cheese, Pizza Sauce, Ground Beef, Pineapple, Red Onions, Cashews, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "ricotta" }, { "ingredient": "ground_beef" }, { "ingredient": "pineapple" }, { "ingredient": "red_onions" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "no_kissing_tonight", "name": "No Kissing Tonight", "aliases": [],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta Cheese, Pesto Sauce, Tomatoes, Bacon, Red Onions, Chopped Garlic, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 10.59, "10in": 17.09, "12in": 24.07, "14in": 30.69, "16in": 34.91 },
+      "components": [ { "ingredient": "pesto" }, { "ingredient": "ricotta" }, { "ingredient": "tomatoes" }, { "ingredient": "bacon" }, { "ingredient": "red_onions" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "smiley_bros", "name": "Smiley Bros'", "aliases": ["smiley bros", "smiley brothers"],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Honey Mustard, Pastrami, Pickle Chips, Banana Peppers, Swiss & Provolone Cheese.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "honey_mustard" }, { "ingredient": "pastrami" }, { "ingredient": "dill_pickle_chips" }, { "ingredient": "banana_peppers" }, { "ingredient": "swiss" }, { "ingredient": "provolone" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "bulldog", "name": "Bulldog", "aliases": [],
+      "category": "local_favorites", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Alfredo Sauce, Chicken, Spinach, Tomatoes, Garlic, Mozzarella, & Parmesan Cheese.",
+      "prices": { "7in": 9.39, "10in": 16.01, "12in": 22.27, "14in": 27.69, "16in": 31.90 },
+      "components": [ { "ingredient": "alfredo" }, { "ingredient": "chicken" }, { "ingredient": "fresh_spinach" }, { "ingredient": "tomatoes" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "riviera", "name": "Riviera", "aliases": [],
+      "category": "seafood", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta Cheese, Roasted Garlic, Shrimp, Feta Cheese, Black Olives, Green Onions, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "ricotta" }, { "ingredient": "roasted_garlic" }, { "ingredient": "shrimp" }, { "ingredient": "feta" }, { "ingredient": "black_olives" }, { "ingredient": "green_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "the_brentwood", "name": "The Brentwood", "aliases": ["brentwood"],
+      "category": "seafood", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Alfredo Sauce, Shrimp, Fresh Spinach, Tomatoes, Garlic & Mozzarella Cheese.",
+      "prices": { "7in": 10.59, "10in": 17.09, "12in": 24.07, "14in": 30.69, "16in": 34.91 },
+      "components": [ { "ingredient": "alfredo" }, { "ingredient": "shrimp" }, { "ingredient": "fresh_spinach" }, { "ingredient": "tomatoes" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "yani", "name": "Yani", "aliases": [],
+      "category": "seafood", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pesto, Shrimp, Sun Dried Tomatoes, Red Onions, Feta, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "pesto" }, { "ingredient": "shrimp" }, { "ingredient": "sun_dried_tomatoes" }, { "ingredient": "red_onions" }, { "ingredient": "feta" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "caribbean", "name": "Caribbean", "aliases": [],
+      "category": "seafood", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Chili Bill’s BBQ Sauce, Shrimp, Pineapple, Bell Peppers, Red Onions & Mozzarella Cheese.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "chili_bills_bbq" }, { "ingredient": "shrimp" }, { "ingredient": "pineapple" }, { "ingredient": "bell_peppers" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "baja", "name": "Baja", "aliases": [],
+      "category": "seafood", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Alfredo Sauce, Shrimp, Mushrooms, Fresh Spinach, Swiss Cheese, Mozzarella & Cholula Hot Sauce.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "alfredo" }, { "ingredient": "shrimp" }, { "ingredient": "mushrooms" }, { "ingredient": "fresh_spinach" }, { "ingredient": "swiss" }, { "ingredient": "mozzarella" }, { "ingredient": "cholula" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "old_prospector", "name": "Old Prospector", "aliases": ["prospector"],
+      "category": "supremes", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Canadian Bacon, Pepperoni, Sausage, Ground Beef, Salami, Mozzarella Cheese, Shredded Pepperoni & Seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "canadian_bacon" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "ground_beef" }, { "ingredient": "salami" }, { "ingredient": "mozzarella" }, { "ingredient": "shredded_pepperoni" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "saucy_sicilian", "name": "Saucy Sicilian", "aliases": ["sicilian"],
+      "category": "supremes", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Mushrooms, Black Olives, Tomatoes, Sausage, Bacon, Red Onions, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "black_olives" }, { "ingredient": "tomatoes" }, { "ingredient": "sausage" }, { "ingredient": "bacon" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "gung_hoy_fat_choy", "name": "Gung Hoy Fat Choy", "aliases": ["gung hoy"],
+      "category": "supremes", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Teriyaki Sauce, Orange Chicken, Noodles (Garlic and Green Onion), Broccoli, Cashews, Soy Sauce, Mozzarella Cheese & Sesame Seeds.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "teriyaki" }, { "ingredient": "orange_chicken" }, { "ingredient": "garlic_green_onion_noodles" }, { "ingredient": "broccoli" }, { "ingredient": "cashews" }, { "ingredient": "soy_sauce" }, { "ingredient": "mozzarella" }, { "ingredient": "sesame_seeds" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "scotty_special", "name": "Scotty Special", "aliases": ["scottie special", "scotty"],
+      "category": "supremes", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Alfredo, Bacon, Pepperoni, Sausage, Chorizo, Mozzarella Cheese, and Seasoning.",
+      "prices": { "7in": 10.95, "10in": 17.45, "12in": 25.28, "14in": 31.60, "16in": 36.35 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "alfredo" }, { "ingredient": "bacon" }, { "ingredient": "pepperoni" }, { "ingredient": "sausage" }, { "ingredient": "chorizo" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "sophia", "name": "Sophia", "aliases": ["sofia"],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Zucchini, Mushrooms, Artichoke Hearts, Tomatoes, Red Onions, Garlic, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "zucchini" }, { "ingredient": "mushrooms" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "tomatoes" }, { "ingredient": "red_onions" }, { "ingredient": "garlic" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "angels_delight", "name": "Angel's Delight", "aliases": ["angels delight"],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta Cheese, Roasted Garlic, Mushrooms, Artichoke Hearts, Tomatoes, Green Onions, Mozzarella, Parmesan Cheese & Seasoning.",
+      "prices": { "7in": 11.80, "10in": 18.90, "12in": 27.08, "14in": 34.91, "16in": 39.12 },
+      "components": [ { "ingredient": "ricotta" }, { "ingredient": "roasted_garlic" }, { "ingredient": "mushrooms" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "tomatoes" }, { "ingredient": "green_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "milano", "name": "Milano", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pesto Sauce, Sun Dried Tomatoes, Artichoke Hearts, Feta, Parmesan, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 10.59, "10in": 17.09, "12in": 24.07, "14in": 30.69, "16in": 34.91 },
+      "components": [ { "ingredient": "pesto" }, { "ingredient": "sun_dried_tomatoes" }, { "ingredient": "artichoke_hearts" }, { "ingredient": "feta" }, { "ingredient": "parmesan" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "cest_bon", "name": "C'est Bon", "aliases": ["cest bon", "say bon"],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Olive Oil, Tomatoes, Fresh Basil, Red Onions, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 9.39, "10in": 16.01, "12in": 22.27, "14in": 27.69, "16in": 31.90 },
+      "components": [ { "ingredient": "olive_oil" }, { "ingredient": "tomatoes" }, { "ingredient": "fresh_basil" }, { "ingredient": "red_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "jack_sprat", "name": "Jack Sprat", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Mushrooms, Black Olives, Bell Peppers, Broccoli, Tomatoes, Green Olives, Cashews, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "black_olives" }, { "ingredient": "bell_peppers" }, { "ingredient": "broccoli" }, { "ingredient": "tomatoes" }, { "ingredient": "green_olives" }, { "ingredient": "cashews" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "the_zanja", "name": "The Zanja", "aliases": ["sankie", "the sankie", "the zanja (sankie)", "zanja"],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Alfredo Sauce, Mushrooms, Spinach, Corn, Tomatoes, Pine nuts, Mozzarella and Cheddar Cheeses.",
+      "prices": { "7in": 12.04, "10in": 19.30, "12in": 28.29, "14in": 35.99, "16in": 40.08 },
+      "components": [ { "ingredient": "alfredo" }, { "ingredient": "mushrooms" }, { "ingredient": "fresh_spinach" }, { "ingredient": "corn" }, { "ingredient": "tomatoes" }, { "ingredient": "pine_nuts" }, { "ingredient": "mozzarella" }, { "ingredient": "cheddar" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "dun_raven", "name": "Dun Raven", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Mashed Potatoes, Broccoli, Red Onions, Garlic, Jack & Cheddar Cheese.",
+      "prices": { "7in": 9.99, "10in": 16.25, "12in": 23.23, "14in": 30.09, "16in": 34.31 },
+      "components": [ { "ingredient": "mashed_potatoes", "removable": false }, { "ingredient": "broccoli" }, { "ingredient": "red_onions" }, { "ingredient": "garlic" }, { "ingredient": "jack" }, { "ingredient": "cheddar" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "valley_girl", "name": "Valley Girl", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Ricotta, Roasted Garlic, Sun Dried Tomatoes, Mushrooms, Angel Hair Pasta, Green Onions, Mozzarella, Parmesan Cheese & Seasoning.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "ricotta" }, { "ingredient": "roasted_garlic" }, { "ingredient": "sun_dried_tomatoes" }, { "ingredient": "mushrooms" }, { "ingredient": "angel_hair_pasta" }, { "ingredient": "green_onions" }, { "ingredient": "mozzarella" }, { "ingredient": "parmesan" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "rio", "name": "Rio", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Refried Beans, Enchilada Sauce, Black Beans, White Rice, Green Chilies, Tomatoes, Red Onions, Jack & Cheddar Cheese & Corn Tortilla Chips.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "refried_beans", "removable": false }, { "ingredient": "enchilada_sauce" }, { "ingredient": "black_beans" }, { "ingredient": "white_rice" }, { "ingredient": "green_chilies" }, { "ingredient": "tomatoes" }, { "ingredient": "red_onions" }, { "ingredient": "jack" }, { "ingredient": "cheddar" }, { "ingredient": "corn_tortilla_chips" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "magra", "name": "Magra", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, Mushrooms, Tomatoes, Zucchini, Fresh Basil, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 10.59, "10in": 17.09, "12in": 24.07, "14in": 30.69, "16in": 35.91 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "mushrooms" }, { "ingredient": "tomatoes" }, { "ingredient": "zucchini" }, { "ingredient": "fresh_basil" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "rathbone", "name": "Rathbone", "aliases": [],
+      "category": "vegetarian", "type": "specialty_pizza", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Pizza Sauce, New Potatoes, Tomatoes, Black Olives, Red Onions, Fresh Basil, Mozzarella Cheese & Seasoning.",
+      "prices": { "7in": 11.19, "10in": 18.30, "12in": 25.88, "14in": 32.80, "16in": 37.68 },
+      "components": [ { "ingredient": "pizza_sauce" }, { "ingredient": "new_potatoes" }, { "ingredient": "tomatoes" }, { "ingredient": "black_olives" }, { "ingredient": "red_onions" }, { "ingredient": "fresh_basil" }, { "ingredient": "mozzarella" }, { "ingredient": "seasoning" } ],
+      "tags": ["vegetarian"],
+      "note": "Ingredient list mapped by Claude from the website description (2026-12-13); manager to check."
+    },
+    {
+      "id": "buffalo_wings", "name": "Buffalo Wings", "aliases": ["wings", "hot wings"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Meaty & Delicious With A Medium Kick. Served With Ranch Or Blue Cheese For Dipping.",
+      "option_groups": [{"id": "dip"}],
+      "variants": [{"id": "1lb", "name": "1 lb", "price": 16.25, "aliases": ["1 lb (6–8 wings)"]}, {"id": "2lb", "name": "2 lb", "price": 26.00, "aliases": ["2 lbs (12 or more wings)"]}]
+    },
+    {
+      "id": "garlic_bread_loaf", "name": "Garlic Bread Loaf", "aliases": ["garlic bread"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Baked Fresh Daily In Our Store. Served With Warm Marinara Sauce For Dipping.",
+      "variants": [{"id": "half", "name": "Half order", "price": 4.00}, {"id": "full", "name": "Full order", "price": 6.00}]
+    },
+    {
+      "id": "garlic_cheese_flatbread", "name": "Garlic Cheese Flatbread", "aliases": ["garlic flatbread", "garlic cheese flat bread"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Our Original Shoppemade Pizza Dough, Pressed Flat and Topped With Garlic Butter, Fresh Garlic, Mozzarella and Cheddar Cheese Then Baked to a Crispy Delight.",
+      "option_groups": [{"id": "flatbread_dip"}],
+      "variants": [{"id": "half", "name": "Half Order", "price": 8.00}, {"id": "full", "name": "Full Order", "price": 15.00}]
+    },
+    {
+      "id": "potato_wedges", "name": "Ranch Style Potato Wedges", "aliases": ["potato wedges", "wedges"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "A Plate Full Of Thick Cut Wedges, Served With Ranch.",
+      "option_groups": [{"id": "wedges_dip"}],
+      "variants": [{"id": "half", "name": "Half order", "price": 8.00}, {"id": "full", "name": "Full order", "price": 15.00}]
+    },
+    {
+      "id": "mozzarella_sticks", "name": "Mozzarella Sticks", "aliases": ["mozz sticks", "cheese sticks"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Served With Warm Marinara Sauce For Dipping.",
+      "variants": [{"id": "small", "name": "Small (6)", "price": 8.00, "aliases": ["6", "6 pieces", "6 piece", "six"]}, {"id": "large", "name": "Large (12)", "price": 15.00, "aliases": ["12", "12 pieces", "12 piece", "twelve"]}]
+    },
+    {
+      "id": "jalapeno_poppers", "name": "Jalapeno Poppers", "aliases": ["poppers"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Cream Cheese Filled Poppers, Served with Ranch.",
+      "variants": [{"id": "small", "name": "Small (6)", "price": 8.00, "aliases": ["6", "6 pieces", "6 piece", "six"]}, {"id": "large", "name": "Large (12)", "price": 15.00, "aliases": ["12", "12 pieces", "12 piece", "twelve"]}]
+    },
+    {
+      "id": "green_bean_fries", "name": "Green Bean Fries", "aliases": [], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Breaded And Baked Green Beans, Served With Ranch.",
+      "variants": [{"id": "half", "name": "Half Order", "price": 8.00}, {"id": "full", "name": "Full Order", "price": 15.00}]
+    },
+    {
+      "id": "sweet_potato_fries", "name": "Sweet Potato Fries", "aliases": [], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "A Plate Full of Goodness, Served With Ranch.",
+      "variants": [{"id": "half", "name": "Half Order", "price": 8.00}, {"id": "full", "name": "Full Order", "price": 15.00}]
+    },
+    {
+      "id": "whole_dill_pickle", "name": "Whole Dill Pickle", "aliases": ["dill pickle", "pickle"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Cold, Crisp, and Refreshing!",
+      "variants": [{"id": "serving", "name": "Serving", "price": 2.00}]
+    },
+    {
+      "id": "buffalo_cauliflower_bites", "name": "Buffalo Cauliflower Bites", "aliases": ["cauliflower bites"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Breaded and Baked Cauliflower Bites With a Hot Kick! Served with Ranch.",
+      "variants": [{"id": "half", "name": "Half Order", "price": 8.00}, {"id": "full", "name": "Full Order", "price": 15.00}]
+    },
+    {
+      "id": "pickle_fries", "name": "Pickle Fries", "aliases": [], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Breaded and Baked Pickle Strips. Served with Ranch.",
+      "variants": [{"id": "half", "name": "Half Order", "price": 10.00}, {"id": "full", "name": "Full Order", "price": 18.00}]
+    },
+    {
+      "id": "zucchini_fries", "name": "Zucchini Fries", "aliases": [], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Breaded and Baked Zucchini Strips. Served with Ranch.",
+      "variants": [{"id": "half", "name": "Half Order", "price": 8.00}, {"id": "full", "name": "Full Order", "price": 15.00}]
+    },
+    {
+      "id": "the_original_cheese_bread", "name": "The Original Cheese Bread", "aliases": ["original cheese bread", "cheese bread"], "category": "appetizers", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Our Garlic Bread Cut in Half, Topped With Mozzarella Cheese, Cheddar Cheese and Italian Seasoning.",
+      "variants": [{"id": "half", "name": "Half Order", "price": 8.00}, {"id": "full", "name": "Full Order", "price": 15.00}]
+    },
+    {
+      "id": "fountain_soda", "name": "Fountain Soda", "aliases": ["soda", "soft drink", "coke", "pop"], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Assorted Flavors",
+      "note": "Brands/flavors not listed in any source; agent must not name brands.",
+      "variants": [{"id": "regular", "name": "Serving", "price": 3.99}]
+    },
+    {
+      "id": "childs_soda", "name": "Child's Soda", "aliases": ["kids soda", "kid soda", "child soda"], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Assorted Flavors",
+      "variants": [{"id": "serving", "name": "Serving", "price": 2.00}]
+    },
+    {
+      "id": "glass_bottled_soda", "name": "Glass Bottled Sodas", "aliases": ["bottled soda", "glass bottled soda"], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Assorted Flavors",
+      "variants": [{"id": "regular", "name": "Serving", "price": 3.50}]
+    },
+    {
+      "id": "coffee", "name": "Coffee", "aliases": [], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "variants": [{"id": "serving", "name": "Serving", "price": 3.00}]
+    },
+    {
+      "id": "tea", "name": "Tea", "aliases": [], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "variants": [{"id": "serving", "name": "Serving", "price": 3.00}]
+    },
+    {
+      "id": "bottled_water", "name": "Bottled Water", "aliases": ["water"], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "variants": [{"id": "regular", "name": "Serving", "price": 2.50}]
+    },
+    {
+      "id": "juice", "name": "Juice", "aliases": [], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "variants": [{"id": "serving", "name": "Serving", "price": 3.00}]
+    },
+    {
+      "id": "milk", "name": "Milk", "aliases": [], "category": "drinks", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "(Plain or Chocolate)",
+      "option_groups": [{"id": "milk"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 2.50}]
+    },
+    {
+      "id": "apple_annie", "name": "Apple Annie", "aliases": [], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Melted Butter, Fresh Sliced Apples, with Caramel Sauce, Brown Sugar, Cinnamon & Jack Cheese.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "einsteins_glue", "name": "Einstein's Glue", "aliases": [], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Creamy Peanut Butter, Marshmallow Cream, Chocolate Chips, Graham Cracker Pieces & Jack Cheese.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "sunny_breeze_raspberry_delight", "name": "Sunny Breeze Raspberry Delight", "aliases": ["raspberry delight"], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Vanilla Cream Cheese Whip, Raspberry Jam, Raspberries, Jack Cheese & Coconut.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "red_white_and_blueberry", "name": "Red White & Blueberry", "aliases": ["red white blueberry"], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Vanilla Cream Cheese Whip, Covered with Raspberries, Blueberries, Brown Sugar & Jack Cheese.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "sarahs_surprise", "name": "Sarah's Surprise", "aliases": [], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Vanilla Cream Cheese Whip, Graham Crackers, Chocolate Chips, Brown Sugar, Melted Butter & Jack Cheese.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "hangar_orange_treat", "name": "Hangar Orange Treat", "aliases": [], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Vanilla Cream Cheese Whip, Mandarin Oranges, Sliced Almonds, Coconut, Brown Sugar & Jack Cheese.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "the_painted_turtle", "name": "The Painted Turtle", "aliases": ["painted turtle"], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Glazed Pecans, Chocolate Chips, White Chocolate Chips, Brown Sugar, Carmel Sauce, & Jack Cheese.",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "bananarama", "name": "Bananarama", "aliases": [], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Nutella, Vanilla Cream Cheese Whip, Sliced Bananas, Marshmallows, Peanuts, & Jack Cheese",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "peanut_butter_jelly_time", "name": "Peanut Butter Jelly Time", "aliases": ["peanut butter and jelly time"], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Peanut Butter, Raspberry Jelly, Chocolate Chips, Cinnamon, Honey, & Jack Cheese",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "rally_monkey", "name": "Rally Monkey", "aliases": [], "category": "dessert_pizzas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "counts_as_pizza": true,
+      "description": "Sliced Bananas, Marshmallows, Chocolate Chips, & Jack Cheese",
+      "variants": [{"id": "7in", "name": "7-inch", "aliases": ["7", "7 inches", "seven", "seven inch", "seven inches"], "price": 11.30}, {"id": "10in", "name": "10-inch", "aliases": ["10", "10 inches", "ten", "ten inch", "ten inches"], "price": 17.60}, {"id": "12in", "name": "12-inch", "aliases": ["12", "12 inches", "twelve", "twelve inch", "twelve inches"], "price": 23.20}]
+    },
+    {
+      "id": "kids_meal", "name": "Kid's Meal", "aliases": ["kid meal", "child's meal", "children's meal"], "category": "kids_menu", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Your Choice of One of the Following Entrees. Includes Water or Regular Milk.",
+      "option_groups": [{"id": "entree"}, {"id": "kids_side"}, {"id": "drink"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 7.00}]
+    },
+    {
+      "id": "shoppemade_lasagna", "name": "Shoppemade Lasagna", "aliases": ["lasagna", "lasagne"], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["extra_prep_time"],
+      "description": "Your Choice of Sausage, Cheese, or Spinach & Sun Dried Tomato. Served with Our Shoppemade Garlic Bread Loaf. *This item takes a few extra minutes to prepare, but is well worth the wait.",
+      "option_groups": [{"id": "lasagna"}, {"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "ravioli", "name": "Ravioli", "aliases": [], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["extra_prep_time"],
+      "description": "Topped with our Shoppemade Vegetarian Marinara Sauce & Parmesan Cheese. Served with Our Shoppemade Garlic Bread Loaf. *This item takes a few extra minutes to prepare, but is well worth the wait.",
+      "option_groups": [{"id": "ravioli"}, {"id": "pasta_sauce"}, {"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "spaghetti", "name": "Spaghetti", "aliases": [], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Topped with our Shoppemade Vegetarian Marinara Sauce & Parmesan Cheese. Served with Our Shoppemade Garlic Bread Loaf.",
+      "option_groups": [{"id": "spaghetti"}, {"id": "pasta_sauce"}, {"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "meat_lovers", "name": "Meat Lover's", "aliases": ["meat lovers pasta", "meat lovers penne"], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["signature baked pastas"],
+      "description": "Penne Pasta Topped with Meatballs, Sausage, Crumbled Bacon, Our Shoppemade Marinara, Mozzarella & Parmesan Cheese. Baked to Melted Perfection. Served with Our Shoppemade Garlic Bread Loaf.",
+      "option_groups": [{"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "vegetarian_delight", "name": "Vegetarian Delight", "aliases": ["vegetarian delight pasta"], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["vegetarian", "signature baked pastas"],
+      "description": "Penne Pasta Topped with Mushrooms, Spinach, Zuchinni, Broccoli, Pine Nuts, Fresh Basil, Our Shoppemade Marinara, Mozzarella & Parmesan Cheese. Baked to Melted Perfection. Served with Our Shoppemade Garlic Bread Loaf.",
+      "option_groups": [{"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "chicken_alfredo", "name": "Chicken Alfredo", "aliases": [], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["signature baked pastas"],
+      "description": "Penne Pasta Topped with Chicken, Alfredo Sauce, Garlic, Mozzarella & Parmesan Cheese. Baked to Melted Perfection. Served with Our Shoppemade Garlic Bread Loaf.",
+      "option_groups": [{"id": "chicken_alfredo_sauce"}, {"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "parmesan", "name": "Parmesan", "aliases": ["parmesan pasta", "chicken parmesan", "eggplant parmesan", "chicken parm", "eggplant parm"], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["signature baked pastas"],
+      "description": "Choice of Breaded Eggplant, Breaded Chicken, or Grilled Chicken, Over a Bed of Penne Pasta, Topped with Marinara, Mozzarella & Parmesan Cheese. Baked to Melted Perfection. Served with Our Shoppemade Garlic Bread Loaf.",
+      "option_groups": [{"id": "preparation"}, {"id": "pasta_sauce"}, {"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "adult_mac_n_cheese", "name": "Adult Mac N' Cheese", "aliases": ["mac and cheese", "mac n cheese", "adult mac and cheese", "macaroni and cheese"], "category": "pastas", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["signature baked pastas"],
+      "description": "Alfredo, Mac N’ Cheese, Bacon, Bread Crumbs, Jack & Cheddar Cheeses. Try Adding Jalapenos!",
+      "option_groups": [{"id": "mac_addition"}, {"id": "pasta_extra"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 16.00}]
+    },
+    {
+      "id": "italian_antipasto_salad", "name": "Italian Antipasto Salad", "aliases": ["antipasto salad", "italian antipasto"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Pepperoni, Canadian Bacon, Salami, Artichoke Hearts, Black & Green Olives, Red Onion, Tomatoes, Pepperoncini, Provolone, Jack & Parmesan Cheese. - Served with Italian dressing",
+      "option_groups": [{"id": "dressing", "included": ["italian"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "redlands_citrus_salad", "name": "Redlands Citrus Salad", "aliases": ["citrus salad"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Tomatoes, Mandarin Oranges, Grilled Chicken, Sliced Almonds, Green Onions, and Mozzarella Cheese. - Served with our Shoppemade Citrus Poppy dressing",
+      "option_groups": [{"id": "dressing", "included": ["shoppemade_citrus_poppy"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "chili_bills_bbq_chicken_salad", "name": "Chili Bill's BBQ Chicken Salad", "aliases": ["bbq chicken salad", "barbecue chicken salad"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Chopped Romaine Lettuce Topped With Tomatoes, Grilled Chicken, Cashews, Onions, Cilantro, and Gouda Cheese. - Drizzled with Chili Bill’s BBQ Sauce - Served with Ranch dressing",
+      "option_groups": [{"id": "dressing", "included": ["ranch"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "asian_chicken_salad", "name": "Asian Chicken Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Tomatoes, Grilled Chicken, Shredded Cabbage, Shredded Carrots, Sesame Seeds, and Wonton Strips. - Served with our Shoppemade Ginger Peanut Dressing",
+      "option_groups": [{"id": "dressing", "included": ["shoppemade_ginger_peanut"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "california_chicken_salad", "name": "California Chicken Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Breaded Chicken Tenders, Avocado, Cashews, Tomatoes & Cheddar Cheese. - Served with Honey Mustard dressing",
+      "option_groups": [{"id": "dressing", "included": ["honey_mustard"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "southwestern_chicken_salad", "name": "Southwestern Chicken Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Our Mix of Fresh Greens Topped With Tomatoes, Grilled Chicken, Black Beans, Red Onion, Cilantro & Pepper Jack Cheese. - Served with Chipotle Ranch dressing",
+      "option_groups": [{"id": "dressing", "included": ["chipotle_ranch"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "vegetarian_italian_antipasto_salad", "name": "Vegetarian Italian Antipasto Salad", "aliases": ["vegetarian antipasto salad"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["vegetarian", "feature salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Artichoke Hearts, Black & Green Olives, Red Onion, Tomatoes, Pepperoncini, Provolone, Jack & Parmesan Cheese. - Served with Italian dressing",
+      "option_groups": [{"id": "dressing", "included": ["italian"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 9.50, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 13.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 19.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "florentine_salad", "name": "Florentine Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Fresh Baby Spinach Topped With Blue Cheese Crumbles, Pine Nuts, Hard Boiled Egg & Tomatoes. - Served with Blue Cheese dressing",
+      "option_groups": [{"id": "dressing", "included": ["blue_cheese"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "blue_apple_salad", "name": "Blue Apple Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["feature salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Tomatoes, Blue Cheese Crumbles, Walnuts, Fresh Apples & Dried Cranberries. - Served with Raspberry Walnut Vinaigrette",
+      "option_groups": [{"id": "dressing", "included": ["fat_free_raspberry_walnut_vinaigarette"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 10.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 14.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 20.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "dinner_salad", "name": "Dinner Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["classic salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Tomatoes. - Served with your choice of dressing",
+      "option_groups": [{"id": "dressing", "included": ["bbq", "blue_cheese", "caesar", "chipotle_ranch", "fat_free_raspberry_walnut_vinaigarette", "fat_free_red_bell_pepper_italian", "honey_mustard", "italian", "oil_and_vinegar", "ranch", "shoppemade_citrus_poppy", "shoppemade_ginger_peanut", "thousand_island"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 3.50, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 5.75, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 11.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "caesar_salad", "name": "Caesar Salad", "aliases": ["caesar", "caeser salad"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["classic salads"],
+      "description": "Crisp Romaine Lettuce, Parmesan Cheese, Shoppemade Croutons, & Tomatoes. - Tossed in Caeser dressing",
+      "option_groups": [{"id": "dressing", "included": ["caesar"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 5.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 7.25, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 13.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "shoppe_salad", "name": "Shoppe Salad", "aliases": ["shop salad"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["classic salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Tomatoes, Cucumbers, Onions, Shredded Carrots, Red Cabbage, Croutons, and Mozzarella Cheese - Served with your choice of dressing",
+      "option_groups": [{"id": "dressing", "included": ["bbq", "blue_cheese", "caesar", "chipotle_ranch", "fat_free_raspberry_walnut_vinaigarette", "fat_free_red_bell_pepper_italian", "honey_mustard", "italian", "oil_and_vinegar", "ranch", "shoppemade_citrus_poppy", "shoppemade_ginger_peanut", "thousand_island"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 5.50, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 8.00, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 14.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "chicken_and_bacon_salad", "name": "Chicken & Bacon Salad", "aliases": ["chicken bacon salad"], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["classic salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Grilled Chicken, Bacon, Jack Cheese & Tomatoes. - Served with Ranch dressing",
+      "option_groups": [{"id": "dressing", "included": ["ranch"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 9.50, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 12.50, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 18.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "blt_salad", "name": "BLT Salad", "aliases": [], "category": "salads", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13", "tags": ["classic salads"],
+      "description": "Our Mix Of Fresh Greens Topped With Boar’s Head Bacon, Blue Cheese Crumbles, Tomatoes, Mozzarella Cheese and Croutons. - Served with Ranch dressing",
+      "option_groups": [{"id": "dressing", "included": ["ranch"]}],
+      "variants": [{"id": "half", "name": "Half", "price": 9.00, "aliases": ["Half salad"]}, {"id": "entree", "name": "Entree", "price": 12.50, "aliases": ["Entree salad"]}, {"id": "family", "name": "Family", "price": 18.00, "aliases": ["Family salad"]}]
+    },
+    {
+      "id": "meatball_grinder", "name": "Meatball Grinder", "aliases": ["meatball sandwich", "meatball sub"], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Four Hearty Meatballs, Marinara Sauce, Mozzarella & Provolone Cheese. (Substitute with Eggplant) Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "substitution"}, {"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "turkey_sub", "name": "Turkey Sub", "aliases": ["turkey sandwich"], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Boar’s Head Brand Turkey, Mayonnaise, Romaine Lettuce, Tomato & Provolone Cheese. Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "hot_pastrami_and_swiss_sandwich", "name": "Hot Pastrami & Swiss Sandwich", "aliases": ["pastrami sandwich", "pastrami and swiss", "hot pastrami and swiss"], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Boar’s Head Brand Pastrami Sliced Thin, Dipped in Au Jus, & Topped With Mustard, Pickles & Swiss cheese. Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "veggie_sandwich", "name": "Veggie Sandwich", "aliases": [], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Mustard, Tomato, Spinach, Avocado, Red Onion, Pickle & Cucumbers. Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "sausage_grinder", "name": "Sausage Grinder", "aliases": ["sausage sandwich", "sausage sub"], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Italian Sausage Links, Marinara Sauce, Mozzarella & Provolone Cheese. Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "gps_italian_sandwich", "name": "GPS Italian Sandwich", "aliases": ["italian sandwich", "italian sub"], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "Canadian Bacon, Salami, Pepperoni, Romaine Lettuce, Tomato, Banana Peppers, Provolone Cheese & Italian Dressing. Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    },
+    {
+      "id": "the_shoppes_blt", "name": "The Shoppe's BLT", "aliases": ["blt sandwich", "shoppe blt", "blt"], "category": "sandwiches", "type": "simple", "status": "online_menu_unverified", "source": "online_menu_2026_12_13",
+      "description": "8 Full Strips of Boar's Head Bacon, Fresh Tomato, Romaine Lettuce & Mayo. Served on a freshly baked roll with potato chips.",
+      "option_groups": [{"id": "sandwich_side"}],
+      "variants": [{"id": "serving", "name": "Serving", "price": 12.00}]
+    }
+  ]
+}

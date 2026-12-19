@@ -1,0 +1,163 @@
+{
+  "type": "client",
+  "name": "update_line",
+  "description": "Change the specified cart line. Send only the requested changes. Leave all other fields out.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "line_id",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Existing cart line ID from the tool result, such as L1 or L2. Never guess.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    },
+    {
+      "id": "size",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Replacement pizza size.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "quantity",
+      "type": "integer",
+      "value_type": "llm_prompt",
+      "description": "New total quantity on this line, 1 to 10.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "dough",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Requested dough or crust.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "style",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Requested pizza style.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "sauce",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Requested sauce or answer to a required sauce choice.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "cheese",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Requested cheese option.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "add_toppings",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Comma-separated entries in name:placement or name:placement:amount format. Placement must be whole, left or right. Amount is normal or double. Maximum 200 characters total.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "remove_ingredients",
+      "type": "array",
+      "description": "Default ingredients to leave off.",
+      "required": false,
+      "items": {
+        "type": "string",
+        "description": "One name from the caller's request.",
+        "value_type": "llm_prompt",
+        "dynamic_variable": "",
+        "constant_value": "",
+        "enum": null,
+        "is_system_provided": false
+      }
+    },
+    {
+      "id": "notes",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Staff instructions only, up to 500 characters. Never use for priced toppings.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "remove_toppings",
+      "type": "array",
+      "description": "Previously added toppings to take off.",
+      "required": false,
+      "items": {
+        "type": "string",
+        "description": "One name from the caller's request.",
+        "value_type": "llm_prompt",
+        "dynamic_variable": "",
+        "constant_value": "",
+        "enum": null,
+        "is_system_provided": false
+      }
+    },
+    {
+      "id": "restore_ingredients",
+      "type": "array",
+      "description": "Previously removed default ingredients to put back.",
+      "required": false,
+      "items": {
+        "type": "string",
+        "description": "One name from the caller's request.",
+        "value_type": "llm_prompt",
+        "dynamic_variable": "",
+        "constant_value": "",
+        "enum": null,
+        "is_system_provided": false
+      }
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

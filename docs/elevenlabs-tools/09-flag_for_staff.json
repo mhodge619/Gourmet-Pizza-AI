@@ -1,0 +1,47 @@
+{
+  "type": "client",
+  "name": "flag_for_staff",
+  "description": "Record the caller’s own words for a team member. Always flag an allergy, celiac or intolerance mention as allergy.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "category",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Choose exactly one of allergy, staff_request, special_request, price_question, other.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": [
+        "allergy",
+        "staff_request",
+        "special_request",
+        "price_question",
+        "other"
+      ],
+      "is_system_provided": false,
+      "required": true
+    },
+    {
+      "id": "details",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Caller’s words, 1–500 characters.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

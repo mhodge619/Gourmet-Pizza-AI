@@ -1,0 +1,29 @@
+# Dependencies and build output
+node_modules/
+.next/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets: never commit real keys. .env.example (blank values) is the only env file shared.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data: orders, kitchen state, agent backups (contain account details)
+data/runtime/*
+!data/runtime/.gitkeep
+
+# Local-only folders: backups, generated PDFs, scratch
+backup/
+output/
+cache/
+tmp/
+jobs/
+webhooks/
+*.log
+
+# Personal Claude Code settings
+.claude/settings.local.json

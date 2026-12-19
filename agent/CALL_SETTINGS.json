@@ -1,0 +1,15 @@
+{
+  "turn": {
+    "turn_timeout": 20,
+    "silence_end_call_timeout": 60
+  },
+  "max_duration_seconds": 600,
+  "built_in_tools": {
+    "end_call": {
+      "type": "system",
+      "name": "end_call",
+      "params": { "system_tool_type": "end_call" },
+      "description": "End immediately when the caller ends the call, service is complete, the order closing has been delivered, or the misuse or inactivity rules require it. Give the required farewell only once. Never submit an unfinished order. Use a brief reason without personal details."
+    }
+  }
+}

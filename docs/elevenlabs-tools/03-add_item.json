@@ -1,0 +1,63 @@
+{
+  "type": "client",
+  "name": "add_item",
+  "description": "Add a non-pizza item. If the tool asks for a portion, ask the caller and retry with the variant.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "item",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Item name as requested.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    },
+    {
+      "id": "variant",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Requested portion, size or weight. Required by some items.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "quantity",
+      "type": "integer",
+      "value_type": "llm_prompt",
+      "description": "Whole quantity from 1 to 10. Defaults to 1 on a new line.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    },
+    {
+      "id": "notes",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Staff instructions only, up to 500 characters. Never use for priced toppings.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": false
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

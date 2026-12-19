@@ -1,0 +1,30 @@
+{
+  "type": "client",
+  "name": "clear_cart",
+  "description": "Clear the draft only after the caller explicitly agrees to start over.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "confirmed",
+      "type": "boolean",
+      "value_type": "llm_prompt",
+      "description": "Send true only after the caller confirms. Never preset it.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

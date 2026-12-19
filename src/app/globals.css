@@ -1,0 +1,74 @@
+@import "tailwindcss" source(".");
+
+/* Brand colours and fonts from docs/BRAND_NOTES.md (the shop's own website).
+   Gold, sage and tan are too light for text on cream: use them for lines,
+   or on the dark brown only. */
+@theme inline {
+  --color-ink: #413C35;        /* main text, 10.3:1 on cream */
+  --color-rail: #2B2620;       /* darkest brown: ticket rail, staff bar */
+  --color-brown: #5D5342;      /* secondary text and buttons, 7.1:1 on cream */
+  --color-green: #21604C;      /* brand green: main actions, 6.9:1 with cream */
+  --color-green-dark: #194A3B; /* pressed / hover */
+  --color-cream: #FEF7EB;      /* page background */
+  --color-paper: #FFFDF8;      /* order tickets */
+  --color-gold: #A98F57;       /* rules and accents only */
+  --color-sage: #94B2A8;       /* accent on dark brown only */
+  --color-tan: #B7AC9B;        /* borders */
+  --color-alert: #A8322A;      /* tomato red: allergy and pause, 6.3:1 on cream */
+  --color-alert-dark: #8C2A1F;
+  --color-note: #7A4E12;       /* "unverified" price labels, 6.9:1 on paper */
+
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-slab), ui-serif, Georgia, serif;
+  --font-script: var(--font-flourish), cursive;
+}
+
+/* A faint flour-dust speckle, like the shop's website background. */
+body {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(rgb(65 60 53 / .045) 1px, transparent 1.2px),
+    radial-gradient(rgb(169 143 87 / .06) 1px, transparent 1.4px);
+  background-size: 23px 23px, 37px 37px;
+  background-position: 0 0, 11px 17px;
+}
+
+/* One clear focus ring everywhere, visible on cream and on dark brown. */
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible { outline-color: #F2D27A; }
+
+/* Torn top edge for paper tickets: small paper teeth above the ticket.
+   Pair with a drop-shadow filter (not box-shadow) so the shadow follows the teeth. */
+.ticket-tear {
+  position: relative;
+  margin-top: 8px;
+}
+.ticket-tear::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 auto;
+  height: 8px;
+  background:
+    linear-gradient(-45deg, var(--color-paper) 5.5px, transparent 0) 0 100% / 11px 11px repeat-x,
+    linear-gradient(45deg, var(--color-paper) 5.5px, transparent 0) 0 100% / 11px 11px repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Green-and-cream gingham, like the shop's tablecloths. Decoration only. */
+.gingham {
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(33 96 76 / .55) 0 7px, transparent 7px 14px),
+    repeating-linear-gradient(0deg, rgb(33 96 76 / .55) 0 7px, transparent 7px 14px);
+}

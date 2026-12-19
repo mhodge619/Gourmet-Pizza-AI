@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialty halves | Gourmet Pizza</title>
+<style>
+body{background:#fcf7ea;color:#28251e;font:17px/1.5 system-ui;max-width:880px;margin:auto;padding:4vw}
+h1,h2{font-family:Georgia;color:#164938;line-height:1.15}h1{font-size:clamp(36px,6vw,62px);margin:12px 0}small{font-weight:bold;letter-spacing:1px;color:#95351c}
+section{padding:22px;border-radius:16px;background:#174937;color:white;margin:24px 0}
+label{display:block;font-weight:600}select,input{box-sizing:border-box;display:block;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid #c7b999;background:white;color:#26231d;margin:6px 0 14px}
+ul{padding:0;list-style:none;columns:220px;column-gap:24px}li{padding:7px 0;border-bottom:1px solid #ded6c6;break-inside:avoid}a{color:#165342}footer{font-size:15px}
+</style>
+<main><small>GOURMET PIZZA SHOPPE · DEC 14, 2026</small>
+<h1>Pick two specialty halves</h1>
+<b>Pairing rules confirmed by staff · Online base prices unverified</b>
+<p>Any two specialties can share any size. Each of the 74 specialties has 73 other partners. Average the two prices for that size and round up to the next cent per pizza if needed. No split surcharge.</p>
+<section><label>First half<select id="first"></select></label>
+<label>Find a second half<input type="search" id="search" placeholder="Type a pizza name"></label>
+<output id="count" aria-live="polite"></output></section>
+<ul id="partners"></ul>
+<footer><h2>What we checked</h2>
+<p>The form kept Ay Chihuahua and Balboa Island selected together across all five displayed sizes. We did not submit an order or test each pair at checkout. The other combinations are inferred from the two identical lists. Build Your Own was absent from both.</p>
+<p>The owner confirmed all pairings. Crust restrictions still apply. Try saying “One large, half Ay Chihuahua and half Balboa Island.”</p>
+<a href="https://gourmetpizzashoppe-redlands.brygid.online/zgrid/proc/site/sitemnup.jsp?mnuid_it=656394">Shop menu → Half &amp; Half Specialty Pizza</a></footer></main>
+<script>
+const pizzas=["All American Burger","Aloha","Angel's Delight","Annie Oakley","Ay Chihuahua","Baja","Balboa Island","Barton Ranch","Brando","Buffalo Billy's","Bulldog","C'est Bon","California Surfer","Caribbean","Chicken Kabob","Chorizo Con Huevos","Continental","Crabby Bill's","Dun Raven","Farmor's Favorite","Fiesta De Cinco","Five Sisters","Frankenstein","Gay 90's Special","Granny's House","Grecian","Gung Hoy Fat Choy","Jack Sprat","Kiss","Little Italy","Madame Curry","Madonna","Magra","Malibu Magic","Milano","Mini Pearl","Momma Mia's","Montana","No Kissing Tonight","North Hollywood","Oaxaca","Old Prospector","Outrigger","Parmesana Classico","Peter Pepperoni","Plantation","Ralphy's","Rathbone","Rio","Riviera","Sacramento","Santa Barbara","Saucy Sicilian","Say Cheese","Scotty Special","Smiley Bros'","Sophia","Suzy Wong","Tequila Sunrise","Tex-Mex","That's A Gouda","The Brentwood","The Cattleman's","The Firecracker","The Jamaican","The Monaco","The Zanja","Tony Bennoni","Tuscan","Valley Girl","Venezia","Wild Mayan","Wild Willy's West Coast Express","Yani"];
+const first=document.querySelector('#first'),search=document.querySelector('#search');
+for(const name of pizzas)first.add(new Option(name,name));
+first.value='Ay Chihuahua';
+function show(){
+ const matches=pizzas.filter(p=>p!==first.value&&p.toLowerCase().includes(search.value.trim().toLowerCase()));
+ document.querySelector('#count').textContent=matches.length+' of '+(pizzas.length-1)+' possible partners for '+first.value;
+ document.querySelector('#partners').replaceChildren(...matches.map(name=>{
+ const item=document.createElement('li');item.textContent=name;return item;
+ }));
+}
+first.onchange=show;search.oninput=show;show();
+</script></html>

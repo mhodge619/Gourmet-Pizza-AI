@@ -1,0 +1,54 @@
+{
+  "type": "client",
+  "name": "set_customer_info",
+  "description": "Save the pickup caller’s first name and callback number. Use the returned grouped number for verification.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "first_name",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "First name only, 1–60 characters.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    },
+    {
+      "id": "callback_phone",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Exactly ten digits, no spaces, punctuation or country code. Example 9095550101.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    },
+    {
+      "id": "order_type",
+      "type": "string",
+      "value_type": "llm_prompt",
+      "description": "Only pickup is allowed. Omission defaults to pickup.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": [
+        "pickup"
+      ],
+      "is_system_provided": false,
+      "required": false
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

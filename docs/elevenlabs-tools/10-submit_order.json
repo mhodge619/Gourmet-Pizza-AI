@@ -1,0 +1,30 @@
+{
+  "type": "client",
+  "name": "submit_order",
+  "description": "Send the reviewed order to staff only after an explicit yes to the latest read-back. Give the returned order number and order_sent notice. Only staff can accept it.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [
+    {
+      "id": "customer_confirmed",
+      "type": "boolean",
+      "value_type": "llm_prompt",
+      "description": "Send true only after a clear yes to the current summary. Never preset it.",
+      "dynamic_variable": "",
+      "constant_value": "",
+      "enum": null,
+      "is_system_provided": false,
+      "required": true
+    }
+  ],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}

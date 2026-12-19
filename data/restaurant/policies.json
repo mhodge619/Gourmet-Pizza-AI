@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "data_version": "0.1.0",
+    "notice": "Nothing here is verified by management. Wording customers hear must be approved by the manager before any real use."
+  },
+
+  "business": {
+    "name": "The Gourmet Pizza Shoppe",
+    "address": "120 E. State St., Redlands, CA 92373",
+    "hours": { "text": "Every day, 11 AM to 8:30 PM", "status": "online_menu_unverified", "source": "online_menu_2026_12",
+      "note": "The 2019 printed menu said 11 AM to 9 PM. Online site (2026-12-12) says 11 AM to 8:30 PM." },
+    "status": "online_menu_unverified"
+  },
+
+  "ordering": {
+    "order_types_in_demo": ["pickup"],
+    "delivery": { "handled_by_ai": false,
+      "say": "For delivery, customers can order through the delivery apps the restaurant works with. In this demo I can take pickup orders.",
+      "status": "synthetic_demo" },
+    "payment": { "handled_by_ai": false,
+      "say": "Payment is handled by our team, not over this call. Please don't share any card numbers with me.",
+      "status": "synthetic_demo" },
+    "pickup_time_quote": { "handled_by_ai": false,
+      "say": "A team member will confirm your pickup time when they accept the order.",
+      "status": "synthetic_demo" },
+    "specials_and_coupons": { "applied_by_ai": false,
+      "say": "I can't apply specials or coupons myself, but I'll add a note so the team can check it for you.",
+      "status": "synthetic_demo" },
+    "max_pizzas_per_ai_order": { "value": 10, "status": "synthetic_demo",
+      "say": "For an order that size, I'll have a team member call you back to make sure everything's ready on time." },
+    "required_customer_info": ["first_name", "callback_phone"],
+    "status": "synthetic_demo"
+  },
+
+  "notices": {
+    "allergy_general": {
+      "say": "I want to be careful here. Our kitchen handles nuts, shellfish, soy, wheat, milk, eggs and other ingredients, and we can't guarantee anything is completely free of an allergen. I'll flag your order so a team member can review it and talk with you about your allergy before it's accepted.",
+      "basis": "2019 menu states the facility processes foods containing nuts, shellfish, soy, wheat, milk, eggs and other products, and cannot guarantee complete isolation.",
+      "status": "stale_2019_menu"
+    },
+    "gf_not_allergen_safe": {
+      "say": "Just so you know, our gluten-free dough is made in a kitchen that also uses regular flour, so we can't promise it's free of gluten. Is that okay, and is this for a preference or an allergy or celiac?",
+      "status": "synthetic_demo"
+    },
+    "vegan_partial_only": {
+      "say": "We do have a vegan mozzarella. I can't confirm that every other ingredient, like the dough or sauce, is vegan, so I'll note it for the team to double-check.",
+      "status": "synthetic_demo"
+    },
+    "price_pending": {
+      "say": "That option has an extra charge I don't have the exact price for, so a team member will confirm the final total.",
+      "status": "synthetic_demo"
+    },
+    "ai_disclosure": {
+      "say": "I'm the Gourmet Pizza Shoppe's AI ordering assistant.",
+      "status": "synthetic_demo"
+    },
+    "order_sent": {
+      "say": "Your order has been sent to our team. It isn't final until a team member confirms it, and they'll reach out if anything needs checking.",
+      "status": "synthetic_demo"
+    }
+  },
+
+  "escalation_triggers": {
+    "allergy_keywords": ["allergy", "allergic", "allergies", "celiac", "coeliac", "anaphylaxis", "anaphylactic", "epipen", "epi-pen", "intolerance", "intolerant", "reaction", "can't have", "cannot have", "safe for", "cross contamination", "cross-contamination"],
+    "staff_request_keywords": ["manager", "real person", "human", "employee", "someone else", "complaint", "refund"],
+    "status": "synthetic_demo"
+  }
+}

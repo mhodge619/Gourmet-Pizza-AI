@@ -1,0 +1,18 @@
+{
+  "type": "client",
+  "name": "get_order_summary",
+  "description": "Get the latest cart and missing customer fields. Read the returned readback, ask for confirmation and repeat after any change.",
+  "interruption_mode": "allow",
+  "pre_tool_speech": "auto",
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "auto",
+  "execution_mode": "immediate",
+  "assignments": [],
+  "expects_response": true,
+  "response_timeout_secs": 10,
+  "parameters": [],
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "response_mocks": []
+}
